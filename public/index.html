@@ -1,625 +1,178 @@
 
-/* ================= GAME ENGINE V3 ================= */
+<script src="/socket.io/socket.io.js"></script>
 
-const SAFE_CELLS = [0, 8, 13, 21, 26, 34, 39, 47];
+<section class="panel" id="onlinePanel" style="margin:15px auto;max-width:1100px">
+  <h3 class="section-title">🌐 بازی آنلاین MIM</h3>
 
-function isSafe(pos){
-  return SAFE_CELLS.includes(pos);
-}
+  <input id="onlineName" maxlength="20" placeholder="نام بازیکن"
+    style="width:100%;padding:12px;border-radius:10px;border:1px solid #456;background:#0c192b;color:white;margin-bottom:8px">
 
-function isFinished(color){
-  return state.pieces[color].every(p=>p===57);
-}
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="primary" id="createRoom">ساخت اتاق</button>
+    <input id="roomCode" maxlength="6" placeholder="کد اتاق"
+      style="width:110px;padding:10px;border-radius:10px;background:#0c192b;color:white;border:1px solid #456">
+    <button class="secondary" id="joinRoom">ورود به اتاق</button>
+    <button class="secondary" id="leaveRoom">خروج</button>
+  </div>
 
-function startLocal(){
-  playerName=nameValue();
+  <div id="onlineStatus" style="margin-top:12px;color:#ffd36b">
+    هنوز وارد اتاقی نشده‌اید.
+  </div>
 
-  players=[
-    {name:playerName,color:0,bot:false},
-    {name:"ربات هوشمند ۱",color:1,bot:true},
-    {name:"ربات هوشمند ۲",color:2,bot:true},
-    {name:"ربات هوشمند ۳",color:3,bot:true}
-  ];
+  <div id="roomPlayers" style="margin-top:10px;line-height:2"></div>
 
-  state=makeState();
-  me=0;
-  mode="local";
-  gameStarted=true;
-  waiting=false;
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="secondary" id="copyRoom">کپی کد اتاق</button>
+  </div>
 
-  $("gameMode").textContent="بازی با ربات";
-  $("chatMessages").innerHTML="";
-  showScreen("game");
+  <div id="onlineChat" style="height:120px;overflow:auto;background:#0c192b;padding:10px;border-radius:10px;margin-top:12px;font-size:12px;line-height:2">
+    چت آنلاین اتاق
+  </div>
 
-  buildBoard();
-  renderPlayers();
-  renderGame();
-  addMessage("سیستم","بازی شروع شد! برای خروج مهره تاس ۶ بیاور.","system");
-  updateTurn();
-}
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <input id="onlineMessage" maxlength="300" placeholder="پیام برای بازیکنان..."
+      style="flex:1;min-width:0;padding:10px;border-radius:10px;background:#0c192b;color:white;border:1px solid #456">
+    <button class="primary" id="sendOnlineMessage">ارسال</button>
+  </div>
+</section>
 
-function buildBoard(){
-  const board=$("board");
-  board.innerHTML="";
+<script>
+(() => {
+  const socket = io();
+  let currentRoom = null;
+  let isHost = false;
 
-  for(let r=0;r<15;r++){
-    for(let c=0;c<15;c++){
-      const cell=document.createElement("div");
-      cell.className="cell";
-      cell.dataset.r=r;
-      cell.dataset.c=c;
+  const $ = id => document.getElementById(id);
 
-      if(r<6&&c<6) cell.classList.add("home","red");
-      else if(r<6&&c>8) cell.classList.add("home","green");
-      else if(r>8&&c>8) cell.classList.add("home","yellow");
-      else if(r>8&&c<6) cell.classList.add("home","blue");
-
-      const pathIndex=PATH.findIndex(p=>p[0]===r&&p[1]===c);
-
-      if(pathIndex>=0){
-        cell.style.background="#f8fafc";
-        cell.dataset.path=pathIndex;
-      }
-
-      const laneColors=[
-        {r:7,c:1,color:"red"},
-        {r:1,c:7,color:"green"},
-        {r:7,c:13,color:"yellow"},
-        {r:13,c:7,color:"blue"}
-      ];
-
-      laneColors.forEach(l=>{
-        if(r===l.r&&c===l.c)cell.classList.add(l.color);
-      });
-
-      const lanes=LANES.map((lane,i)=>({
-        cells:lane,color:CSS[i]
-      }));
-
-      lanes.forEach(l=>{
-        if(l.cells.some(p=>p[0]===r&&p[1]===c)){
-          cell.classList.add("lane",l.color);
-        }
-      });
-
-      if(r>=6&&r<=8&&c>=6&&c<=8){
-        cell.classList.add("center");
-      }
-
-      if(pathIndex>=0&&isSafe(pathIndex)){
-        cell.innerHTML='<span style="position:absolute;inset:0;display:grid;place-items:center;color:#a68a48;font-size:12px">★</span>';
-      }
-
-      if(
-        (r===2||r===3||r===4)&&
-        (c===2||c===3||c===4)
-      ){
-        if(r===3&&c===3){
-          const inner=document.createElement("div");
-          inner.className="home-inner";
-          cell.appendChild(inner);
-        }
-      }
-
-      board.appendChild(cell);
-    }
+  function onlineLog(message) {
+    const line = document.createElement("div");
+    line.textContent = message;
+    $("onlineChat").appendChild(line);
+    $("onlineChat").scrollTop = $("onlineChat").scrollHeight;
   }
 
-  renderPieces();
-}
-
-function getPiecePosition(color,index){
-  const progress=state.pieces[color][index];
-
-  if(progress===-1){
-    const positions=[
-      [[1,1],[1,4],[4,1],[4,4]],
-      [[1,10],[1,13],[4,10],[4,13]],
-      [[10,10],[10,13],[13,10],[13,13]],
-      [[10,1],[10,4],[13,1],[13,4]]
-    ];
-    return positions[color][index];
-  }
-
-  if(progress===57)return null;
-
-  if(progress>=52){
-    return LANES[color][progress-52];
-  }
-
-  return PATH[(START[color]+progress)%52];
-}
-
-function renderPieces(){
-  if(!state)return;
-
-  document.querySelectorAll(".piece").forEach(p=>p.remove());
-
-  for(let color=0;color<4;color++){
-    for(let i=0;i<4;i++){
-      const pos=getPiecePosition(color,i);
-      if(!pos)continue;
-
-      const [r,c]=pos;
-      const cell=document.querySelector(
-        `.cell[data-r="${r}"][data-c="${c}"]`
-      );
-
-      if(!cell)continue;
-
-      const piece=document.createElement("button");
-      piece.className="piece "+PIECES[color];
-      piece.dataset.color=color;
-      piece.dataset.index=i;
-      piece.title=COLORS[color]+" "+(i+1);
-
-      const equipped=profile.equipped.piece;
-
-      if(equipped==="piece_crown")piece.classList.add("crown");
-      if(equipped==="piece_star")piece.classList.add("star");
-      if(equipped==="piece_glow")piece.classList.add("glow");
-
-      if(color===state.turn&&canMove(color,i)){
-        piece.classList.add("movable");
-      }
-
-      piece.onclick=()=>movePiece(color,i);
-
-      cell.appendChild(piece);
-    }
-  }
-}
-
-function canMove(color,index){
-  if(!state||state.dice===0)return false;
-
-  const p=state.pieces[color][index];
-
-  if(p===57)return false;
-  if(p===-1)return state.dice===6;
-
-  return p+state.dice<=57;
-}
-
-function renderGame(){
-  renderPieces();
-  renderPlayers();
-  updateTurn();
-
-  $("roll").disabled=
-    waiting||
-    state.winner!==null||
-    state.rolled||
-    (mode==="local"&&players[state.turn].bot);
-}
-
-function renderPlayers(){
-  const el=$("players");
-  el.innerHTML="";
-
-  players.forEach((p,i)=>{
-    const div=document.createElement("div");
-    div.className="player"+(state&&state.turn===i?" active":"");
-
-    const colors=["#e95151","#27ae75","#f3c74e","#4389e7"];
-
-    div.innerHTML=`
-      <span class="dot-color" style="background:${colors[i]}"></span>
-      <b>${p.name}</b>
-      ${p.bot?'<span class="bot-tag">BOT</span>':''}
-      <small>${state?state.scores[i]+" امتیاز":""}</small>
-    `;
-
-    el.appendChild(div);
-  });
-}
-
-function updateTurn(){
-  if(!state)return;
-
-  $("turnText").textContent=
-    "نوبت "+COLORS[state.turn]+" | "+players[state.turn].name;
-
-  $("gameHint").textContent=
-    state.rolled
-    ?"تاس: "+state.dice+" | مهره موردنظر را انتخاب کن."
-    :"برای شروع نوبت تاس بینداز.";
-
-  $("roll").disabled=
-    waiting||state.rolled||
-    (mode==="local"&&players[state.turn].bot);
-
-  renderPlayers();
-}
-
-function rollDice(){
-  if(!state||waiting||state.rolled)return;
-  if(mode==="local"&&players[state.turn].bot)return;
-
-  waiting=true;
-  $("roll").disabled=true;
-
-  const dice=$("dice");
-  dice.classList.add("rolling");
-
-  let count=0;
-
-  rollTimer=setInterval(()=>{
-    dice.textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][Math.floor(Math.random()*6)];
-    count++;
-
-    if(count>=13){
-      clearInterval(rollTimer);
-
-      const value=Math.floor(Math.random()*6)+1;
-      state.dice=value;
-      state.rolled=true;
-      waiting=false;
-
-      dice.classList.remove("rolling");
-      dice.textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][value-1];
-
-      const possible=state.pieces[state.turn]
-        .map((p,i)=>canMove(state.turn,i)?i:-1)
-        .filter(i=>i>=0);
-
-      addMessage("سیستم",
-        players[state.turn].name+" عدد "+value+" آورد.");
-
-      renderGame();
-
-      if(!possible.length){
-        $("gameHint").textContent="حرکت ممکن نیست!";
-        setTimeout(nextTurn,1000);
-      }else if(mode==="local"&&players[state.turn].bot){
-        botMove();
-      }
-    }
-  },65);
-}
-
-function movePiece(color,index){
-  if(!state||!state.rolled||state.turn!==color)return;
-  if(!canMove(color,index))return;
-
-  if(mode==="local"&&players[color].bot)return;
-
-  const old=state.pieces[color][index];
-  const value=state.dice;
-
-  state.pieces[color][index]=old===-1?0:old+value;
-
-  if(old===-1){
-    addMessage("سیستم",players[color].name+" مهره را وارد بازی کرد.");
-  }else{
-    addMessage("سیستم",players[color].name+" مهره را حرکت داد.");
-  }
-
-  capturePieces(color,index);
-
-  if(state.pieces[color][index]===57){
-    state.scores[color]++;
-    addMessage("سیستم","یک مهره به خانه پایانی رسید!");
-  }
-
-  state.dice=0;
-  state.rolled=false;
-
-  if(isFinished(color)){
-    finishGame(color);
-    return;
-  }
-
-  renderGame();
-
-  if(value===6){
-    addMessage("سیستم","🎉 عدد شش! یک نوبت اضافه داری.");
-    setTimeout(()=>{
-      renderGame();
-      if(players[state.turn].bot)botMove();
-    },600);
-  }else{
-    setTimeout(nextTurn,450);
-  }
-}
-
-function capturePieces(color,index){
-  const progress=state.pieces[color][index];
-
-  if(progress<0||progress>51)return;
-
-  const absolute=(START[color]+progress)%52;
-
-  if(isSafe(absolute))return;
-
-  for(let enemy=0;enemy<4;enemy++){
-    if(enemy===color)continue;
-
-    for(let i=0;i<4;i++){
-      const p=state.pieces[enemy][i];
-
-      if(p<0||p>51)continue;
-
-      const enemyAbsolute=(START[enemy]+p)%52;
-
-      if(enemyAbsolute===absolute){
-        state.pieces[enemy][i]=-1;
-        addMessage("سیستم","💥 "+players[color].name+" مهره حریف را زد!");
-      }
-    }
-  }
-}
-
-function nextTurn(){
-  if(!state||state.winner!==null)return;
-
-  state.dice=0;
-  state.rolled=false;
-  state.turn=(state.turn+1)%4;
-
-  renderGame();
-
-  if(mode==="local"&&players[state.turn].bot){
-    setTimeout(botMove,1000);
-  }
-}
-
-function botMove(){
-  if(!state||state.winner!==null)return;
-
-  const color=state.turn;
-
-  if(!players[color].bot)return;
-
-  if(!state.rolled){
-    rollDice();
-    return;
-  }
-
-  const possible=state.pieces[color]
-    .map((p,i)=>canMove(color,i)?i:-1)
-    .filter(i=>i>=0);
-
-  if(!possible.length){
-    nextTurn();
-    return;
-  }
-
-  // اولویت با زدن مهره حریف و نزدیک‌شدن به خانه پایانی
-  let chosen=possible[0];
-
-  possible.forEach(i=>{
-    const p=state.pieces[color][i];
-    const next=p===-1?0:p+state.dice;
-
-    if(next>state.pieces[color][chosen]&&p!==-1){
-      chosen=i;
-    }
-  });
-
-  const six=state.dice===6;
-  if(six){
-    const homePiece=possible.find(i=>state.pieces[color][i]===-1);
-    if(homePiece!==undefined)chosen=homePiece;
-  }
-
-  setTimeout(()=>{
-    if(state&&state.turn===color&&state.rolled){
-      moveBotPiece(color,chosen);
-    }
-  },800);
-}
-
-function moveBotPiece(color,index){
-  if(!state||!state.rolled)return;
-
-  const old=state.pieces[color][index];
-  const value=state.dice;
-
-  state.pieces[color][index]=old===-1?0:old+value;
-
-  capturePieces(color,index);
-
-  if(state.pieces[color][index]===57){
-    state.scores[color]++;
-  }
-
-  state.dice=0;
-  state.rolled=false;
-
-  if(isFinished(color)){
-    finishGame(color);
-    return;
-  }
-
-  renderGame();
-
-  if(value!==6){
-    setTimeout(nextTurn,650);
-  }else{
-    setTimeout(botMove,700);
-  }
-}
-
-function finishGame(color){
-  state.winner=color;
-  waiting=true;
-
-  const winner=players[color];
-
-  let reward=color===me?100:20;
-  if(color===me)addCoins(reward);
-
-  $("winTitle").textContent=
-    color===me?"🏆 قهرمان شدی!":"بازی تمام شد!";
-
-  $("winText").textContent=
-    winner.name+" برنده مسابقه شد.";
-
-  $("winCoins").textContent=
-    color===me?"💰 "+reward+" سکه دریافت کردی":"جایزه حضور: "+reward+" سکه";
-
-  if(color!==me)addCoins(reward);
-
-  $("winBanner").classList.add("show");
-
-  renderGame();
-}
-
-function closeWin(){
-  $("winBanner").classList.remove("show");
-  leaveGame();
-}
-
-function leaveGame(){
-  if(rollTimer)clearInterval(rollTimer);
-  if(botTimer)clearTimeout(botTimer);
-
-  waiting=false;
-  state=null;
-  gameStarted=false;
-
-  $("dice").textContent="⚄";
-  showScreen("home");
-}
-
-function addMessage(name,message,type=""){
-  const el=$("chatMessages");
-  const div=document.createElement("div");
-
-  div.className="msg "+type;
-
-  const b=document.createElement("b");
-  b.textContent=name+": ";
-
-  const span=document.createElement("span");
-  span.textContent=message;
-
-  div.append(b,span);
-  el.appendChild(div);
-
-  el.scrollTop=el.scrollHeight;
-}
-
-function sendChat(){
-  const input=$("chatInput");
-  const message=input.value.trim();
-
-  if(!message)return;
-
-  addMessage(playerName,message);
-  input.value="";
-}
-
-$("chatInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter")sendChat();
-});
-
-/* ================= ONLINE ROOMS ================= */
-
-function hostOnline(){
-  if(typeof Peer==="undefined"){
-    alert("سرویس PeerJS بارگذاری نشده است.");
-    return;
-  }
-
-  if(peer)peer.destroy();
-
-  peer=new Peer();
-
-  peer.on("open",id=>{
-    roomId=id;
-    isHost=true;
-
-    $("hostInfo").hidden=false;
-    $("roomCode").textContent=id;
-
-    $("connection").textContent="آماده اتصال";
-
-    players=[
-      {name:nameValue(),color:0,bot:false}
-    ];
-
-    state=makeState();
-    me=0;
-    mode="online";
-
-    showScreen("game");
-    $("gameMode").textContent="اتاق آنلاین";
-    buildBoard();
-    renderGame();
-    addMessage("سیستم","اتاق آنلاین ساخته شد.");
-  });
-
-  peer.on("connection",conn=>{
-    connections.push(conn);
-
-    conn.on("data",data=>{
-      if(data.type==="chat"){
-        addMessage(data.name,data.message);
-      }
+  function showRoom(room) {
+    currentRoom = room.code;
+    isHost = room.hostId === socket.id;
+
+    $("roomCode").value = room.code;
+    $("onlineStatus").textContent =
+      "متصل به اتاق " + room.code + (isHost ? " | میزبان" : " | بازیکن");
+
+    $("roomPlayers").innerHTML = "";
+    room.players.forEach((player, index) => {
+      const row = document.createElement("div");
+      row.textContent =
+        (index + 1) + ". " + player.name +
+        (player.host ? " 👑 میزبان" : "");
+      $("roomPlayers").appendChild(row);
     });
-
-    conn.on("open",()=>{
-      conn.send({type:"welcome",room:roomId});
-    });
-  });
-
-  peer.on("error",err=>{
-    alert("خطای اتصال: "+err.type);
-  });
-}
-
-function joinOnline(){
-  const code=$("joinCode").value.trim();
-
-  if(!code){
-    alert("شناسه اتاق را وارد کن.");
-    return;
   }
 
-  if(typeof Peer==="undefined")return;
+  $("createRoom").onclick = () => {
+    if (!socket.connected) {
+      $("onlineStatus").textContent = "اتصال به سرور برقرار نیست.";
+      return;
+    }
 
-  if(peer)peer.destroy();
-
-  peer=new Peer();
-
-  peer.on("open",()=>{
-    hostConnection=peer.connect(code);
-
-    hostConnection.on("open",()=>{
-      $("connection").textContent="متصل";
-      addMessage("سیستم","به اتاق متصل شدی.");
-    });
-
-    hostConnection.on("data",data=>{
-      if(data.type==="welcome"){
-        addMessage("سیستم","اتصال برقرار شد.");
+    socket.emit("create-room", {
+      name: $("onlineName").value.trim() || "بازیکن"
+    }, result => {
+      if (!result.ok) {
+        $("onlineStatus").textContent = result.message;
+        return;
       }
-      if(data.type==="chat"){
-        addMessage(data.name,data.message);
+      showRoom(result.room);
+      onlineLog("اتاق جدید ساخته شد. کد: " + result.room.code);
+    });
+  };
+
+  $("joinRoom").onclick = () => {
+    if (!socket.connected) {
+      $("onlineStatus").textContent = "اتصال به سرور برقرار نیست.";
+      return;
+    }
+
+    socket.emit("join-room", {
+      code: $("roomCode").value,
+      name: $("onlineName").value.trim() || "بازیکن"
+    }, result => {
+      if (!result.ok) {
+        $("onlineStatus").textContent = result.message;
+        return;
       }
+      showRoom(result.room);
+      onlineLog("با موفقیت وارد اتاق شدید.");
     });
+  };
 
-    hostConnection.on("error",()=>{
-      alert("اتصال به اتاق ناموفق بود.");
-    });
-  });
-}
+  $("leaveRoom").onclick = () => {
+    if (!currentRoom) return;
+    socket.emit("leave-room");
+    currentRoom = null;
+    isHost = false;
+    $("onlineStatus").textContent = "از اتاق خارج شدید.";
+    $("roomPlayers").innerHTML = "";
+  };
 
-function copyRoom(){
-  if(!roomId)return;
+  $("copyRoom").onclick = async () => {
+    if (!currentRoom) {
+      $("onlineStatus").textContent = "ابتدا یک اتاق بسازید.";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(currentRoom);
+      $("onlineStatus").textContent = "کد اتاق کپی شد: " + currentRoom;
+    } catch {
+      $("onlineStatus").textContent = "کد اتاق: " + currentRoom;
+    }
+  };
 
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(roomId)
-      .then(()=>alert("شناسه اتاق کپی شد."));
-  }else{
-    alert(roomId);
+  function sendChat() {
+    const input = $("onlineMessage");
+    const message = input.value.trim();
+    if (!message || !currentRoom) return;
+    socket.emit("room-chat", message);
+    input.value = "";
   }
-}
 
-/* ================= PROFILE ================= */
+  $("sendOnlineMessage").onclick = sendChat;
+  $("onlineMessage").addEventListener("keydown", e => {
+    if (e.key === "Enter") sendChat();
+  });
 
-loadProfile();
-updateCoinUI();
-applyEquipped();
+  socket.on("connect", () => {
+    $("onlineStatus").textContent = "اتصال به سرور برقرار شد.";
+  });
+
+  socket.on("disconnect", () => {
+    currentRoom = null;
+    isHost = false;
+    $("onlineStatus").textContent = "ارتباط با سرور قطع شد؛ دوباره وارد اتاق شوید.";
+    $("roomPlayers").innerHTML = "";
+  });
+
+  socket.on("room-update", showRoom);
+
+  socket.on("room-chat", data => {
+    onlineLog("[" + data.time + "] " + data.name + ": " + data.text);
+  });
+
+  socket.on("system-message", data => {
+    onlineLog("🔔 " + data.text);
+  });
+
+  // برای مرحله بعدی همگام‌سازی حرکات بازی
+  window.MIMOnline = {
+    get connected() { return socket.connected; },
+    get room() { return currentRoom; },
+    get host() { return isHost; },
+    sendGameState(state) {
+      if (currentRoom && isHost) socket.emit("game-update", state);
+    },
+    onGameState(callback) {
+      socket.on("game-update", callback);
+    }
+  };
+})();
+</script>

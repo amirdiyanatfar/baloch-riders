@@ -1,10 +1,8 @@
 
 {
-  "name": "baloch-riders-online",
+  "name": "mim-ludo-online",
   "version": "1.0.0",
   "private": true,
-  "description": "Baloch Riders Online Horse Combat Game",
-  "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },

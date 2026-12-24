@@ -1,269 +1,69 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>سواران بلوچ | دفاع از روستا</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#18251e">
+<title>سواران بلوچ | جهان آزاد</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#18251e;color:white;font-family:Tahoma}
-#game{position:fixed;inset:0}
-canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
-.panel{background:#101b1ddd;border:1px solid #d5b66d;border-radius:12px;padding:10px;font-size:12px}
-.top{position:absolute;top:12px;right:10px;left:10px;display:flex;justify-content:space-between;gap:8px}
-#mission{position:absolute;top:80px;right:10px;line-height:2}
-#message{position:absolute;top:42%;width:100%;text-align:center;font-size:18px;font-weight:bold;text-shadow:0 2px 6px black}
-.controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:15px;pointer-events:none}
-#joy{width:120px;height:120px;border:2px solid #ffffff99;border-radius:50%;background:#0007;position:relative;pointer-events:auto;touch-action:none}
-#stick{position:absolute;width:44px;height:44px;left:36px;top:36px;background:#d6b36a;border-radius:50%}
-.buttons{display:grid;grid-template-columns:repeat(2,65px);gap:9px;pointer-events:auto}
-button{height:60px;border:1px solid #fff8;border-radius:15px;background:#936b32;color:white;font-weight:bold;font-family:Tahoma}
-#start{position:fixed;inset:0;background:linear-gradient(#09120dcc,#101c16f5);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:5}
-.card{max-width:400px;border:1px solid #d7b76b;border-radius:22px;padding:25px;background:#14221eeF}
-h1{color:#e8c77d;font-size:30px}
-.play{width:220px;background:#d8b56b;color:#241b0d;font-size:17px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18251e;color:#fff;font-family:Tahoma,Arial,sans-serif;touch-action:none}#game{position:fixed;inset:0}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.glass{background:#101a1bdc;border:1px solid #d7b76b88;border-radius:12px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0005;font-size:11px}.top{position:absolute;top:max(9px,env(safe-area-inset-top));left:9px;right:9px;display:flex;justify-content:space-between;gap:7px}.brand{color:#f0d18a;font-weight:bold;font-size:13px}.stats{text-align:left;line-height:1.9;min-width:115px}.bar{height:6px;background:#ffffff25;border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:100%;background:#61c77c}.quest{position:absolute;right:9px;top:82px;line-height:1.9;max-width:205px}.quest b{color:#f0d18a}.minimap{position:absolute;left:9px;top:82px;width:104px;height:104px;border-radius:50%;border:2px solid #d7b76b;background:#17241ddd;overflow:hidden}.minimap canvas{width:100%;height:100%}.toast{position:absolute;top:43%;left:10%;right:10%;text-align:center;font-size:16px;font-weight:bold;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:10px 14px;gap:12px}.joy{width:116px;height:116px;border:1px solid #ffffff99;border-radius:50%;background:#091112a8;position:relative;pointer-events:auto;touch-action:none}.stick{position:absolute;left:35px;top:35px;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#f3d994,#a97934);border:2px solid #fff9}.actions{display:grid;grid-template-columns:repeat(2,62px);gap:7px;pointer-events:auto}.actions button{height:55px;border-radius:14px;font:bold 10px Tahoma;background:linear-gradient(145deg,#98703b,#56391d);color:white;border:1px solid #fff8;touch-action:none}.actions button.green{background:linear-gradient(145deg,#348765,#174c37)}.actions button.blue{background:linear-gradient(145deg,#637f8d,#293d48)}button{cursor:pointer}.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 40%,#4c4a36a8,#07100ff5 75%)}.card{width:min(440px,100%);padding:24px;border:1px solid #d7b76b;border-radius:22px;background:#101b1bed;box-shadow:0 20px 70px #0009}.card h1{color:#edcc82;font-size:34px;margin:5px}.card p{font-size:12px;line-height:2;color:#ddd}.play{height:48px;width:min(250px,90%);border:0;border-radius:12px;background:linear-gradient(135deg,#e8ca85,#a77736);color:#24190b;font:bold 15px Tahoma}.sub{color:#c8b68e;font-size:11px}.hidden{display:none!important}@media(min-width:850px){.bottom{padding:24px 32px}.joy{width:130px;height:130px}.stick{left:42px;top:42px}.actions{grid-template-columns:repeat(2,72px)}.actions button{height:65px;font-size:12px}}
 </style>
 </head>
 <body>
 <div id="game"></div>
 <div id="hud">
- <div class="top">
-  <div class="panel">🐎 سواران بلوچ<br>فرمانده: امیر دیانت‌فر</div>
-  <div class="panel">❤️ سلامتی: <span id="hp">100</span><br>⭐ امتیاز: <span id="score">0</span></div>
- </div>
- <div id="mission" class="panel">
-  مأموریت: دفاع از روستا<br>
-  دشمنان: <span id="enemies">5</span><br>
-  مردم نجات‌یافته: <span id="saved">0</span> / 5
- </div>
- <div id="message"></div>
- <div class="controls">
-  <div id="joy"><div id="stick"></div></div>
-  <div class="buttons">
-   <button id="attack">⚔️ حمله</button>
-   <button id="rescue">🤝 نجات</button>
-   <button id="jump">⬆️ پرش</button>
-   <button id="run">🏇 سرعت</button>
-  </div>
- </div>
+ <div class="top"><div class="glass"><div class="brand">🐎 سواران بلوچ | جهان آزاد</div><div id="mode">حالت: گشت‌وگذار</div></div><div class="glass stats">سلامتی: <span id="hpText">100</span><div class="bar"><i id="hpBar"></i></div>سکه: <span id="coins">0</span>　 امتیاز: <span id="score">0</span></div></div>
+ <div class="glass quest"><b id="questTitle">مأموریت اول: پاک‌سازی مسیر</b><br><span id="questText">به نشان طلایی برو و راهزنان را شکست بده.</span><br>هدف: <span id="goal">۰ / ۳</span></div>
+ <div class="minimap"><canvas id="map" width="120" height="120"></canvas></div>
+ <div id="toast" class="toast"></div>
+ <div class="bottom"><div class="joy" id="joy"><div class="stick" id="stick"></div></div><div class="actions"><button id="attack">⚔️ شمشیر</button><button id="shoot">🏹 پرتاب</button><button id="jump" class="blue">⬆️ پرش</button><button id="sprint">🏇 تندرو</button><button id="interact" class="green">🤝 تعامل</button><button id="next">📜 مأموریت</button></div></div>
 </div>
-
-<div id="start">
- <div class="card">
-  <div style="font-size:55px">🐎</div>
-  <h1>سواران بلوچ</h1>
-  <h3>دفاع از روستا</h3>
-  <p>با اسب به میدان برو، دشمنان را شکست بده و مردم روستا را نجات بده.</p>
-  <p style="color:#e8c77d">طراح و سازنده: امیر دیانت‌فر</p>
-  <button class="play" id="play">شروع بازی</button>
- </div>
-</div>
-
+<div class="overlay" id="start"><div class="card"><div style="font-size:54px">🐎</div><div class="sub">یک ماجراجویی مستقل در سرزمین بلوچستان</div><h1>سواران بلوچ</h1><h3>جهان آزاد | روایت یک سردار</h3><p>در دشت‌ها و روستاهای تاریخی بگرد، با اسب سفر کن، راهزنان را از مسیرها دور کن، مردم را نجات بده و مأموریت‌های گوناگون انجام بده.</p><p style="color:#edcc82">سازنده: امیر دیانت‌فر</p><button class="play" id="play">شروع ماجراجویی</button><p class="sub">موبایل: دسته سمت چپ برای حرکت · دکمه‌ها برای عملیات<br>رایانه: WASD یا کلیدهای جهت‌نما · Space حمله · E تعامل</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(()=>{
-const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9ab5bd);
-scene.fog=new THREE.Fog(0x9ab5bd,35,100);
-
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
-camera.position.set(0,8,12);
-
-const renderer=new THREE.WebGLRenderer({antialias:false});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,.85));
-renderer.shadowMap.enabled=false;
-$('game').appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x776044,2));
-const sun=new THREE.DirectionalLight(0xffe3b2,2);
-sun.position.set(-10,20,10);
-scene.add(sun);
-
-const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.9});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x9b865b));
-ground.rotation.x=-Math.PI/2;
-scene.add(ground);
-
-function box(x,y,z,sx,sy,sz,color){
- const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));
- m.position.set(x,y,z);scene.add(m);return m;
-}
-function sphere(x,y,z,r,color){
- const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(color));
- m.position.set(x,y,z);scene.add(m);return m;
-}
-
-// روستای تاریخی
-for(let i=0;i<13;i++){
- let x=(Math.random()-.5)*48,z=(Math.random()-.5)*48;
- if(Math.abs(x)<8&&Math.abs(z)<8)continue;
- const w=2+Math.random()*2,h=2+Math.random()*1.5;
- box(x,h/2,z,w,h,w,0xb58d5b);
- const roof=new THREE.Mesh(new THREE.ConeGeometry(w*.85,.9,4),mat(0x79513a));
- roof.position.set(x,h+.4,z);roof.rotation.y=Math.PI/4;scene.add(roof);
- box(x,h*.35,z+w*.51,.6,1,.08,0x513524);
-}
-// درخت‌ها
-for(let i=0;i<35;i++){
- const x=(Math.random()-.5)*85,z=(Math.random()-.5)*85;
- if(Math.abs(x)<10&&Math.abs(z)<10)continue;
- box(x,.8,z,.35,1.6,.35,0x68472c);
- sphere(x,2,z,.9,0x536d3d);
-}
-
-// اسب و سوارکار
-const horse=new THREE.Group();
-scene.add(horse);
-const body=sphere(0,1,0,.8,0x69452d);
-body.scale.set(1.4,.65,.65);
-const neck=sphere(0,1.55,-.48,.35,0x69452d);
-neck.scale.set(.55,1.2,.65);
-const head=sphere(0,2.1,-.72,.3,0x503322);
-const rider=sphere(0,2.15,.1,.38,0x302a25);
-rider.scale.set(.8,1.2,.7);
-const turban=sphere(0,2.55,.08,.28,0xe5d5ae);
-for(let x of [-.5,.5]){
- for(let z of [-.38,.38]){
-  const leg=box(x,.5,z,.18,.9,.18,0x382a20);
-  horse.add(leg);
- }
-}
-horse.position.set(0,0,0);
-
-// شخصیت‌ها
-function person(x,z,color){
- const g=new THREE.Group();
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.65,3,6),mat(color));
- torso.position.y=1;g.add(torso);
- const head=sphere(0,1.65,0,.23,0xb98c66);
- g.add(head);g.position.set(x,0,z);scene.add(g);return g;
-}
-const villagers=[];
-for(let i=0;i<5;i++){
- villagers.push({mesh:person(-5+i*2, -7,0x477d75),saved:false});
-}
-const enemies=[];
-for(let i=0;i<5;i++){
- enemies.push({mesh:person(-10+i*5,-18,0x672c25),alive:true});
-}
-
-let started=false,hp=100,score=0,saved=0;
-let joyX=0,joyY=0,speed=6;
-let attacking=false;
-
-function msg(t){
- $('message').textContent=t;
- setTimeout(()=>{$('message').textContent=''},1800);
-}
-function updateHUD(){
- $('hp').textContent=hp;
- $('score').textContent=score;
- $('saved').textContent=saved;
- $('enemies').textContent=enemies.filter(e=>e.alive).length;
-}
-function attack(){
- if(!started)return;
- let hit=false;
- enemies.forEach(e=>{
-  if(!e.alive)return;
-  if(e.mesh.position.distanceTo(horse.position)<4){
-   e.alive=false;e.mesh.visible=false;
-   score+=100;hit=true;
-  }
- });
- if(hit)msg('⚔️ دشمن شکست خورد!');
- else msg('به دشمن نزدیک‌تر شو!');
- updateHUD();
- checkWin();
-}
-function rescue(){
- if(!started)return;
- let v=villagers.find(v=>!v.saved&&v.mesh.position.distanceTo(horse.position)<4);
- if(v){
-  v.saved=true;v.mesh.visible=false;saved++;score+=50;
-  msg('🤝 یکی از مردم نجات پیدا کرد!');
- }else msg('به مردم روستا نزدیک شو!');
- updateHUD();checkWin();
-}
-function checkWin(){
- if(saved===5&&enemies.every(e=>!e.alive)){
-  msg('🏆 پیروزی! روستا نجات یافت!');
- }
-}
-$('attack').onclick=attack;
-$('rescue').onclick=rescue;
-$('jump').onclick=()=>{if(started){horse.position.y=1;setTimeout(()=>horse.position.y=0,450)}};
-$('run').onpointerdown=()=>speed=11;
-$('run').onpointerup=$('run').onpointercancel=()=>speed=6;
-
-$('play').onclick=()=>{
- $('start').style.display='none';
- started=true;msg('از روستا دفاع کن!');
-};
-
-const joy=$('joy'),stick=$('stick');
-let pointer=null;
-joy.onpointerdown=e=>{
- pointer=e.pointerId;joy.setPointerCapture(pointer);move(e);
-};
-joy.onpointermove=e=>{if(pointer===e.pointerId)move(e)};
-function move(e){
- const r=joy.getBoundingClientRect();
- let x=e.clientX-r.left-r.width/2;
- let y=e.clientY-r.top-r.height/2;
- let d=Math.hypot(x,y);
- if(d>38){x=x/d*38;y=y/d*38}
- joyX=x/38;joyY=y/38;
- stick.style.left=(38+x)+'px';
- stick.style.top=(38+y)+'px';
-}
-function reset(){
- pointer=null;joyX=joyY=0;
- stick.style.left='36px';stick.style.top='36px';
-}
-joy.onpointerup=reset;
-joy.onpointercancel=reset;
-
-const keys={};
-onkeydown=e=>keys[e.key.toLowerCase()]=true;
-onkeyup=e=>keys[e.key.toLowerCase()]=false;
-
-const clock=new THREE.Clock();
-function animate(){
- requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.04);
- if(started){
-  let forward=-joyY+(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0);
-  let side=joyX+(keys.d||keys.arrowright?1:0)+(keys.a||keys.arrowleft?-1:0);
-  if(Math.abs(forward)+Math.abs(side)>.05){
-   const angle=Math.atan2(side,-forward);
-   horse.rotation.y=angle;
-   horse.position.x+=Math.sin(angle)*dt*speed;
-   horse.position.z+=Math.cos(angle)*dt*speed;
-   horse.position.x=THREE.MathUtils.clamp(horse.position.x,-48,48);
-   horse.position.z=THREE.MathUtils.clamp(horse.position.z,-48,48);
-  }
-  camera.position.lerp(new THREE.Vector3(
-   horse.position.x-Math.sin(horse.rotation.y)*10,
-   horse.position.y+7,
-   horse.position.z-Math.cos(horse.rotation.y)*10
-  ),.08);
-  camera.lookAt(horse.position.x,1,horse.position.z);
- }
- renderer.render(scene,camera);
-}
-animate();
-
-onresize=()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-};
+(()=>{'use strict';
+const $=id=>document.getElementById(id);if(!window.THREE){$('toast').textContent='برای اجرای بازی اتصال اینترنت لازم است.';$('toast').classList.add('show');return}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb7c2);scene.fog=new THREE.Fog(0x9bb7c2,55,175);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,260);camera.position.set(0,7,12);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1));renderer.shadowMap.enabled=false;renderer.outputEncoding=THREE.sRGBEncoding;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4f3ff,0x806044,1.65));const sun=new THREE.DirectionalLight(0xffe1ad,1.7);sun.position.set(-35,55,25);scene.add(sun);
+const mat=(c,r=.92)=>new THREE.MeshStandardMaterial({color:c,roughness:r});const M={sand:mat(0xb69a68),road:mat(0x8c704a),mud:mat(0xa98258),wall:mat(0xb99465),roof:mat(0x76513a),dark:mat(0x34251c),cloth:mat(0x31564f),red:mat(0x71372c),gold:mat(0xd5ad61),leaf:mat(0x536d3d),wood:mat(0x68472c),horse:mat(0x69462f),skin:mat(0xb98b65),white:mat(0xe6d9bb)};
+function mesh(g,m,x=0,y=0,z=0,parent=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o}function box(x,y,z,a,b,c,m,parent=scene){return mesh(new THREE.BoxGeometry(a,b,c),m,x,y,z,parent)}function ball(x,y,z,r,m,parent=scene){return mesh(new THREE.SphereGeometry(r,10,8),m,x,y,z,parent)}
+mesh(new THREE.PlaneGeometry(240,240),M.sand,0,-.12,0).rotation.x=-Math.PI/2;
+const road=mesh(new THREE.PlaneGeometry(12,180),M.road,0,-.09,-20);road.rotation.x=-Math.PI/2;
+for(let i=0;i<18;i++){const x=(i%2?1:-1)*(11+Math.random()*48),z=-78+Math.random()*150;const h=5+Math.random()*12;const hill=mesh(new THREE.ConeGeometry(9+Math.random()*9,h,7),mat(i%2?0x887b62:0x9b896d),x,h/2-0.1,z);hill.rotation.y=Math.random()*2}
+function house(x,z,s=1){const g=new THREE.Group();scene.add(g);mesh(new THREE.CylinderGeometry(2.2*s,2.4*s,2.7*s,10),M.wall,x,1.35*s,z,g);mesh(new THREE.ConeGeometry(2.55*s,1.2*s,8),M.roof,x,3.2*s,z,g);box(x,0.9*s,z+2.17*s,.8*s,1.7*s,.12,M.dark,g);box(x-1*s,1.9*s,z+2.2*s,.55*s,.45*s,.1,M.dark,g);return g}
+for(let i=0;i<12;i++){const side=i%2?1:-1;house(side*(9+Math.random()*7),-48+i*8,.75+Math.random()*.35)}
+for(let i=0;i<75;i++){let x=(Math.random()-.5)*190,z=(Math.random()-.5)*190;if(Math.abs(x)<10&&z>-65&&z<35)continue;box(x,.8,z,.32,1.6,.32,M.wood);ball(x,2,z,.9,M.leaf)}
+mesh(new THREE.CylinderGeometry(1.7,1.8,.7,12),M.wood,5,.35,-12);mesh(new THREE.CylinderGeometry(1.15,1.15,.72,12),mat(0x273c43),5,.72,-12);
+for(let i=0;i<3;i++){box(-7+i*3,1,-17,2,2,1.7,M.roof);box(-7+i*3,2.1,-17,2.5,.25,2.1,M.gold)}
+const horse=new THREE.Group();scene.add(horse);const horseBody=mesh(new THREE.CylinderGeometry(.48,.48,1.9,10),M.horse,0,1.2,0,horse);horseBody.rotation.z=Math.PI/2;const neck=mesh(new THREE.CylinderGeometry(.25,.25,1.15,8),M.horse,0,1.72,-.55,horse);neck.rotation.x=-.3;ball(0,2.05,-.92,.28,M.horse,horse);ball(0,1.98,-1.15,.16,M.dark,horse);mesh(new THREE.BoxGeometry(.16,.65,.7),M.dark,0,2,-.55,horse);const tail=mesh(new THREE.CylinderGeometry(.1,.1,.75,7),M.dark,0,1.3,.83,horse);tail.rotation.x=-.5;
+const rider=ball(0,2.12,.05,.36,M.cloth,horse);rider.scale.set(.85,1.2,.7);ball(0,2.58,.03,.25,M.white,horse);box(0,2.25,-.2,.75,.12,.48,M.dark,horse);
+const legs=[];for(const x of [-.35,.35])for(const z of [-.55,.55]){const upper=mesh(new THREE.CylinderGeometry(.105,.105,.65,7),M.horse,x,.72,z,horse);const lower=mesh(new THREE.CylinderGeometry(.08,.08,.55,7),M.dark,x,.38,z,horse);legs.push({upper,lower,phase:Math.random()*6})}
+const sword=box(.48,2.1,-.05,.08,.75,.09,M.gold,horse);sword.rotation.z=-.5;
+let uid=0;function person(x,z,color=M.cloth){const g=new THREE.Group();scene.add(g);mesh(new THREE.CylinderGeometry(.24,.24,1.02,8),color,0,1,0,g);ball(0,1.62,0,.22,M.skin,g);const scarf=ball(0,1.8,0,.23,M.white,g);scarf.scale.set(1,.4,1);g.position.set(x,0,z);g.userData.id=++uid;return g}
+const enemies=[];for(let i=0;i<7;i++){const p=person((i%3-1)*7+(Math.random()-.5)*3,-25-Math.floor(i/3)*13,M.red);enemies.push({mesh:p,hp:2,alive:true,attackCd:0})}
+const villagers=[];for(let i=0;i<5;i++){const p=person(-10+(i%3)*3,8+Math.floor(i/3)*4,M.cloth);villagers.push({mesh:p,rescued:false})}
+const marker=new THREE.Group();scene.add(marker);const ring=mesh(new THREE.TorusGeometry(1.5,.12,8,24),M.gold,0,.18,0,marker);ring.rotation.x=Math.PI/2;mesh(new THREE.ConeGeometry(.35,.8,8),M.gold,0,2,0,marker);
+let started=false,hp=100,score=0,coins=0,quest=0,kills=0,rescues=0,horseSpeed=8,sprint=false,joyX=0,joyY=0,keys={},lastAttack=0,lastShot=0,toastTimer=0,jumpTime=0;
+const quests=[['پاک‌سازی مسیر','سه راهزن نزدیک گذرگاه را شکست بده.',3],['نجات روستاییان','پنج نفر از مردم را پیدا کن و نجات بده.',5],['گشت دشت','به اردوگاه قدیمی در شمال دشت برس.',1],['آزمون سوارکاری','از سه حلقه طلایی مسیر عبور کن.',3]];let raceGates=[];function setQuest(){const q=quests[quest%quests.length];$('questTitle').textContent='مأموریت '+(quest+1)+': '+q[0];$('questText').textContent=q[1];$('goal').textContent=quest===0?kills+' / 3':quest===1?rescues+' / 5':quest===2?'به نشان برس':raceGates.filter(g=>g.hit).length+' / 3';$('mode').textContent='حالت: '+(quest===3?'مسابقه اسب‌دوانی':'جهان آزاد');marker.position.set(quest===0?0:quest===1?-5:quest===2?0:12,0,quest===0?-27:quest===1?12:quest===2?-78:-5)}
+function say(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}function updateHud(){$('hpText').textContent=Math.max(0,Math.round(hp));$('hpBar').style.width=Math.max(0,hp)+'%';$('score').textContent=score;$('coins').textContent=coins;setQuest()}
+function nearestEnemy(range=4){let best=null,d=range;for(const e of enemies)if(e.alive){const n=horse.position.distanceTo(e.mesh.position);if(n<d){best=e;d=n}}return best}
+function attack(){if(!started||performance.now()-lastAttack<520)return;lastAttack=performance.now();sword.rotation.x=-.8;setTimeout(()=>sword.rotation.x=0,180);const e=nearestEnemy(4.5);if(e){e.hp--;if(e.hp<=0){e.alive=false;e.mesh.visible=false;kills++;score+=100;coins+=5;say('راهزن شکست خورد! +۵ سکه')}else say('ضربه وارد شد!')}else say('برای حمله به دشمن نزدیک‌تر شو');updateHud();checkQuest()}
+function shoot(){if(!started||performance.now()-lastShot<650)return;lastShot=performance.now();let best=null,dist=20;for(const e of enemies)if(e.alive){const d=horse.position.distanceTo(e.mesh.position);if(d<dist){best=e;dist=d}}if(best){best.hp-=2;if(best.hp<=0){best.alive=false;best.mesh.visible=false;kills++;score+=100;coins+=5;say('هدف از دور شکست خورد!')}else say('به هدف برخورد کرد!')}else say('هدفی در برد پرتاب نیست');updateHud();checkQuest()}
+function interact(){if(!started)return;let best=null,d=4.8;for(const v of villagers)if(!v.rescued){const n=horse.position.distanceTo(v.mesh.position);if(n<d){d=n;best=v}}if(best){best.rescued=true;best.mesh.visible=false;rescues++;score+=60;coins+=2;say('یک روستایی نجات پیدا کرد!');updateHud();checkQuest()}else if(quest===2&&horse.position.distanceTo(marker.position)<5){say('اردوگاه را پیدا کردی! مأموریت انجام شد');score+=200;coins+=10;advanceQuest()}else say('به شخص یا نشان مأموریت نزدیک شو')}
+function checkQuest(){if(quest===0&&kills>=3)advanceQuest();if(quest===1&&rescues>=5)advanceQuest()}
+function advanceQuest(){quest++;if(quest>=quests.length){quest=0;kills=0;rescues=0;enemies.forEach(e=>{e.alive=true;e.hp=2;e.mesh.visible=true;e.mesh.position.set((Math.random()-.5)*18,0,-25-Math.random()*35)});villagers.forEach(v=>{v.rescued=false;v.mesh.visible=true;v.mesh.position.set(-10+Math.random()*12,0,7+Math.random()*8)})}if(quest===3){raceGates=[];for(let i=0;i<3;i++){const g=mesh(new THREE.TorusGeometry(1.7,.13,8,22),M.gold,12,2,-10-i*13);g.rotation.y=Math.PI/2;raceGates.push({mesh:g,hit:false})}}say('مأموریت جدید باز شد!');updateHud()}
+$('attack').onpointerdown=e=>{e.preventDefault();attack()};$('shoot').onpointerdown=e=>{e.preventDefault();shoot()};$('interact').onpointerdown=e=>{e.preventDefault();interact()};$('jump').onpointerdown=e=>{e.preventDefault();if(started&&jumpTime<=0)jumpTime=.65};$('sprint').onpointerdown=()=>sprint=true;$('sprint').onpointerup=$('sprint').onpointercancel=()=>sprint=false;$('next').onclick=()=>{if(started)advanceQuest()};
+$('play').onclick=()=>{$('start').classList.add('hidden');started=true;say('به سرزمینت خوش آمدی، سردار!');updateHud()};
+const joy=$('joy'),stick=$('stick');let pointer=null;joy.addEventListener('pointerdown',e=>{pointer=e.pointerId;joy.setPointerCapture(pointer);moveJoy(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===pointer)moveJoy(e)});function moveJoy(e){const r=joy.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y);if(l>39){x=x/l*39;y=y/l*39}joyX=x/39;joyY=y/39;stick.style.left=(r.width/2-22+x)+'px';stick.style.top=(r.height/2-22+y)+'px'}function resetJoy(){pointer=null;joyX=joyY=0;stick.style.left='35px';stick.style.top='35px'}joy.addEventListener('pointerup',resetJoy);joy.addEventListener('pointercancel',resetJoy);
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();attack()}if(e.key.toLowerCase()==='f')shoot();if(e.key.toLowerCase()==='e')interact()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const mc=$('map').getContext('2d');function drawMap(){mc.clearRect(0,0,120,120);mc.fillStyle='#28382d';mc.fillRect(0,0,120,120);mc.strokeStyle='#8c704a';mc.lineWidth=7;mc.beginPath();mc.moveTo(60,0);mc.lineTo(60,120);mc.stroke();mc.fillStyle='#e7c77e';mc.beginPath();mc.arc(60+horse.position.x*.48,60+horse.position.z*.48,4,0,Math.PI*2);mc.fill();mc.fillStyle='#bd5142';for(const e of enemies)if(e.alive){mc.beginPath();mc.arc(60+e.mesh.position.x*.48,60+e.mesh.position.z*.48,2.5,0,7);mc.fill()}mc.fillStyle='#71c99b';for(const v of villagers)if(!v.rescued){mc.beginPath();mc.arc(60+v.mesh.position.x*.48,60+v.mesh.position.z*.48,2,0,7);mc.fill()}}
+const clock=new THREE.Clock(),up=new THREE.Vector3(0,1,0);function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;if(started){let f=(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0)-joyY,s=(keys.d||keys.arrowright?1:0)+(keys.a||keys.arrowleft?-1:0)+joyX;const moving=Math.abs(f)+Math.abs(s)>.06;if(moving){const ang=Math.atan2(s,-f);horse.rotation.y=ang;const v=(sprint?13:horseSpeed)*dt;horse.position.x+=Math.sin(ang)*v;horse.position.z+=Math.cos(ang)*v;horse.position.x=THREE.MathUtils.clamp(horse.position.x,-105,105);horse.position.z=THREE.MathUtils.clamp(horse.position.z,-105,105)}if(jumpTime>0){jumpTime-=dt;horse.position.y=Math.sin((.65-jumpTime)/.65*Math.PI)*1.25}else horse.position.y=0;
+legs.forEach(l=>{const a=moving?Math.sin(t*13+l.phase)*.55:Math.sin(t*2+l.phase)*.025;l.upper.rotation.x=a;l.lower.rotation.x=-Math.max(0,a)*.7});horseBody.position.y=1.2+(moving?Math.abs(Math.sin(t*13))*.08:0);
+for(const e of enemies)if(e.alive){const d=e.mesh.position.distanceTo(horse.position);if(d<12){const dir=horse.position.clone().sub(e.mesh.position).normalize();e.mesh.position.addScaledVector(dir,dt*.8);e.mesh.lookAt(horse.position.x,0,horse.position.z);e.attackCd-=dt;if(d<2.1&&e.attackCd<=0){hp=Math.max(0,hp-5);e.attackCd=1.5;$('hpText').textContent=hp;$('hpBar').style.width=hp+'%';if(hp===0){say('اسب و سوار زخمی شدند؛ به میدان بازگرد!');hp=100;horse.position.set(0,0,0);updateHud()}}}}
+if(quest===3)for(const g of raceGates)if(!g.hit&&horse.position.distanceTo(g.mesh.position)<3){g.hit=true;score+=80;coins+=3;say('از حلقه عبور کردی!');updateHud();if(raceGates.every(x=>x.hit)){say('مسابقه را تمام کردی!');advanceQuest()}}
+const offset=new THREE.Vector3(0,6.3,10.5).applyAxisAngle(up,horse.rotation.y),target=horse.position.clone().add(offset);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(horse.position.x,1.3,horse.position.z);if(Math.floor(t*4)!==Math.floor((t-dt)*4))drawMap()}
+renderer.render(scene,camera)}animate();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1))});
 })();
-</script>
-</body>
-</html>
+</script></body></html>

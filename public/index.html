@@ -4,64 +4,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>منچ آنلاین | MIM LUDO</title>
+<meta name="theme-color" content="#101b30">
+<title>MIM LUDO PREMIUM</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#fff;font-family:Tahoma,Arial}
+:root{
+ --gold:#ffd36b;
+ --bg:#0b1424;
+ --panel:#172740;
+ --line:#ffffff18;
+}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% 0%,#29466d 0%,transparent 55%),
+ linear-gradient(145deg,#080f1c,#101d32 60%,#080f1a);
+ color:#fff;
+ font-family:Tahoma,Arial;
+ min-height:100vh;
+}
 button,input{font-family:inherit}
-header{height:65px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:#172337;border-bottom:1px solid #293c55}
-.logo{font-size:20px;font-weight:bold;color:#f5c45c}
-.logo span{color:white}
+button{border:0;cursor:pointer;transition:.2s}
+button:active{transform:scale(.95)}
+header{
+ height:64px;padding:10px 18px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#0b1729ed;backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:20;
+}
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}
+.logo span{color:#fff}
 .status{font-size:11px;color:#8ce2b3}
-main{max-width:1100px;margin:auto;padding:14px}
+main{max-width:1150px;margin:auto;padding:15px}
 .screen{display:none}
-.screen.active{display:block}
-.card{background:#1b2a40;border:1px solid #30445e;border-radius:17px;padding:16px;margin-bottom:14px}
-h2{font-size:17px;margin:0 0 14px}
-input{width:100%;padding:13px;border:1px solid #425675;border-radius:10px;background:#101b2c;color:white;margin:6px 0}
-button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer}
-.primary{background:#f2bd50;color:#192131}
-.secondary{background:#30445e;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+.screen.active{display:block;animation:enter .35s ease}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{
+ background:linear-gradient(145deg,#233a59ed,#14243bed);
+ border:1px solid var(--line);border-radius:20px;
+ padding:17px;margin-bottom:14px;
+ box-shadow:0 12px 35px #0003,inset 0 1px #ffffff10;
+}
+h1,h2,p{margin-top:0}
+h2{font-size:17px;margin-bottom:13px}
+.muted{color:#a7b8ce;font-size:12px;line-height:2}
+input{
+ width:100%;padding:14px;margin:6px 0;
+ background:#0b1729;color:#fff;
+ border:1px solid #405875;border-radius:12px;
+ outline:none;font-size:14px;
+}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b20}
+.btn{
+ padding:13px 17px;border-radius:12px;font-weight:bold;
+}
+.primary{background:linear-gradient(135deg,#ffe49a,#e5a72f);color:#182337;box-shadow:0 5px 18px #f5bd5040}
+.secondary{background:linear-gradient(135deg,#3b5578,#253c5c);color:#fff;border:1px solid #ffffff18}
+.danger{background:#9e3441;color:#fff}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
 .actions button{flex:1}
-.muted{color:#9eafc5;font-size:12px;line-height:2}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:14px}
-.board-wrap{background:#172337;border:1px solid #344964;border-radius:18px;padding:10px}
-#board{width:100%;max-width:560px;aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#dce4e9;border:4px solid #e8edf0;border-radius:8px;overflow:hidden}
-.cell{position:relative;border:1px solid #d5dce1;background:#f8fafb}
+.hero{
+ text-align:center;padding:35px 15px;
+ background:radial-gradient(circle at center,#36547c,#172740 70%);
+ overflow:hidden;
+}
+.hero-icon{font-size:75px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(5deg)}}
+.hero h1{color:var(--gold);font-size:28px;margin:12px 0}
+.feature-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.feature{background:#ffffff12;border:1px solid #ffffff17;padding:8px 12px;border-radius:30px;font-size:11px}
+
+/* GAME */
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:14px}
+.board-wrap{
+ background:linear-gradient(145deg,#263f60,#111e32);
+ border:1px solid #ffffff20;border-radius:23px;padding:12px;
+ box-shadow:0 15px 40px #0005;
+}
+#board{
+ width:100%;max-width:580px;aspect-ratio:1;margin:auto;
+ display:grid;grid-template-columns:repeat(15,1fr);
+ grid-template-rows:repeat(15,1fr);
+ background:#e9eef2;border:5px solid #e8cf8b;
+ border-radius:12px;overflow:hidden;
+ box-shadow:0 0 0 4px #172a43,0 12px 30px #0007;
+}
+.cell{
+ position:relative;border:1px solid #d5dce2;
+ background:#f7f9fa;min-width:0;min-height:0;
+}
+.home{display:flex;align-items:center;justify-content:center;border:3px solid white}
+.home-inner{
+ width:76%;height:76%;border-radius:13px;
+ background:#ffffffd9;display:grid;
+ grid-template-columns:1fr 1fr;gap:8%;padding:12%;
+ box-shadow:0 3px 12px #0003;
+}
+.dot{border-radius:50%;background:#fff;box-shadow:inset 0 2px 6px #0004,0 2px 4px #0002}
 .red{background:#e95151!important}
 .green{background:#27ae75!important}
 .yellow{background:#f3c74e!important}
 .blue{background:#4389e7!important}
-.home{border:3px solid white;display:flex;align-items:center;justify-content:center}
-.home-inner{width:75%;height:75%;border-radius:14px;background:#ffffffb9;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
-.dot{border-radius:50%;background:#fff;box-shadow:inset 0 1px 5px #0004}
-.center{background:conic-gradient(#e95151 0 25%,#27ae75 0 50%,#f3c74e 0 75%,#4389e7 0);border:2px solid white}
-.piece{position:absolute;width:72%;height:72%;left:14%;top:14%;border-radius:50%;border:2px solid white;box-shadow:0 2px 5px #0008;z-index:3;cursor:pointer}
-.piece:after{content:"";position:absolute;inset:25%;border-radius:50%;background:#ffffff80}
-.redPiece{background:#d92f39}
-.greenPiece{background:#138a5c}
-.yellowPiece{background:#dba91e}
-.bluePiece{background:#2168c4}
-#dice{width:65px;height:65px;border-radius:15px;background:#fff;color:#182235;font-size:35px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0005}
-.dice-row{display:flex;align-items:center;gap:14px;margin:10px 0}
+.lane{opacity:.92}
+.center{
+ background:conic-gradient(#e95151 0 25%,#27ae75 0 50%,#f3c74e 0 75%,#4389e7 0);
+ border:2px solid white;
+}
+.piece{
+ position:absolute;z-index:4;
+ width:82%;height:82%;left:9%;top:9%;
+ border-radius:50%;border:2px solid white;
+ box-shadow:inset 0 3px 5px #ffffff90,inset 0 -5px 8px #0004,0 4px 8px #0007;
+ cursor:pointer;padding:0;
+ display:flex;align-items:center;justify-content:center;
+ will-change:transform;
+}
+.piece:after{content:"";width:30%;height:30%;border-radius:50%;background:#ffffff85}
+.redPiece{background:radial-gradient(circle at 30% 25%,#ffb0b0,#ed343e 55%,#991c29)}
+.greenPiece{background:radial-gradient(circle at 30% 25%,#a1ffd2,#20bd7b 55%,#08754c)}
+.yellowPiece{background:radial-gradient(circle at 30% 25%,#fff5a9,#f2c33b 55%,#a87508)}
+.bluePiece{background:radial-gradient(circle at 30% 25%,#b5d8ff,#438df0 55%,#174b9b)}
+.piece.movable{animation:piecePulse 1s infinite;outline:2px solid #fff;outline-offset:2px}
+@keyframes piecePulse{50%{filter:brightness(1.3);transform:scale(1.09)}}
+.piece:active{transform:scale(1.15)}
+.dice-row{display:flex;align-items:center;gap:14px;margin:17px 0 8px}
+#dice{
+ width:68px;height:68px;flex-shrink:0;
+ display:flex;align-items:center;justify-content:center;
+ border-radius:17px;background:linear-gradient(145deg,#fff,#dbe6f2);
+ color:#172740;font-size:38px;
+ box-shadow:0 7px 20px #0005,inset 0 2px 5px #fff;
+}
+#dice.rolling{animation:diceRoll .14s linear infinite}
+@keyframes diceRoll{0%{transform:rotate(-10deg) scale(.94)}50%{transform:rotate(10deg) scale(1.08)}100%{transform:rotate(-10deg) scale(.94)}}
 #roll{flex:1}
-.player{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px;background:#263750;margin:7px 0;font-size:12px}
-.dot-color{width:13px;height:13px;border-radius:50%}
-.player.active{outline:2px solid #f4c35d}
-#chatMessages{height:240px;overflow:auto;background:#111d2e;border-radius:12px;padding:10px;font-size:12px}
-.msg{margin:8px 0;line-height:1.8;overflow-wrap:anywhere}
-.msg b{color:#f3c45c}
-.system{color:#8fcca9}
-.chat-send{display:flex;gap:6px;margin-top:8px}
-.chat-send input{margin:0}
-.chat-send button{background:#f2bd50}
-#roomCode{font-size:19px;color:#f3c45c;letter-spacing:2px}
+#roll:disabled{opacity:.4;cursor:not-allowed}
+.player{
+ display:flex;align-items:center;gap:10px;
+ padding:11px;margin:8px 0;border-radius:13px;
+ background:linear-gradient(110deg,#304967,#1c304a);
+ border:1px solid #ffffff10;font-size:12px;
+ transition:.2s;
+}
+.player.active{
+ background:linear-gradient(110deg,#70582c,#334765);
+ outline:1px solid var(--gold);
+ box-shadow:0 0 18px #f5c45c35;
+ animation:activePlayer 1.8s infinite;
+}
+@keyframes activePlayer{50%{box-shadow:0 0 22px #f5c45c65}}
+.dot-color{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.player small{margin-right:auto;color:#c5d3e2}
+#chatMessages{
+ height:230px;overflow:auto;background:#0b1729;
+ border:1px solid var(--line);border-radius:14px;padding:10px;
+ font-size:12px;scroll-behavior:smooth;
+}
+.msg{background:#243b59;padding:8px 11px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere;animation:enter .2s}
+.msg b{color:var(--gold)}
+.msg.system{background:#183c36;color:#9ce4bf}
+.chat-send{display:flex;gap:7px;margin-top:9px}
+.chat-send input{margin:0;min-width:0}
+.chat-send button{background:var(--gold);color:#172337;border-radius:11px;padding:0 16px;font-weight:bold}
+#roomCode{font-size:17px;color:var(--gold);word-break:break-all;margin:12px 0}
+.badge{font-size:10px;color:#9ce4bf;background:#1a493c;padding:5px 9px;border-radius:20px}
+.footer{text-align:center;color:#71849d;font-size:11px;padding:20px}
 @media(max-width:750px){
- .layout{grid-template-columns:1fr}
  main{padding:9px}
- #chatMessages{height:170px}
  header{height:57px}
+ .layout{grid-template-columns:1fr}
+ .board-wrap{padding:8px}
+ #board{border-width:3px}
+ #chatMessages{height:175px}
+ .card{padding:14px}
+ .hero h1{font-size:24px}
+ .piece{border-width:1.5px}
 }
 </style>
 </head>
@@ -69,56 +188,67 @@ button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:poi
 
 <header>
  <div class="logo">🎲 <span>MIM</span> LUDO</div>
- <div class="status" id="connection">● حالت محلی</div>
+ <div class="status" id="connection">● آماده بازی</div>
 </header>
 
 <main>
+
 <section id="home" class="screen active">
- <div class="card" style="text-align:center;padding:30px 18px">
-  <div style="font-size:65px">🎲</div>
-  <h1 style="color:#f5c45c">بازی منچ آنلاین</h1>
-  <p class="muted">با دوستانت بازی کن، تاس بریز و قهرمان منچ شو!</p>
+ <div class="card hero">
+  <div class="hero-icon">🎲</div>
+  <h1>MIM LUDO</h1>
+  <p class="muted">دنیای رقابت، هیجان و سرگرمی با دوستانت</p>
+  <div class="feature-row">
+   <span class="feature">✨ گرافیک ویژه</span>
+   <span class="feature">🎮 چهار بازیکن</span>
+   <span class="feature">💬 چت آنلاین</span>
+  </div>
  </div>
  <div class="card">
-  <h2>👤 نام بازیکن</h2>
-  <input id="playerName" maxlength="18" placeholder="نام خودت را وارد کن">
-  <h2 style="margin-top:20px">🎮 شروع بازی</h2>
+  <h2>👤 پروفایل بازیکن</h2>
+  <input id="playerName" maxlength="18" placeholder="نام بازیکن را وارد کن">
+  <h2 style="margin-top:18px">🎮 انتخاب حالت بازی</h2>
   <div class="actions">
-   <button class="primary" onclick="startLocal()">بازی محلی</button>
-   <button class="secondary" onclick="showOnline()">بازی آنلاین</button>
+   <button class="btn primary" onclick="startLocal()">بازی محلی</button>
+   <button class="btn secondary" onclick="showScreen('online')">بازی آنلاین</button>
   </div>
-  <p class="muted">در حالت محلی می‌توانی روی یک دستگاه نوبتی بازی کنی. برای بازی آنلاین باید ارتباط شبکه برقرار شود.</p>
+  <p class="muted">در بازی محلی چهار بازیکن می‌توانند با یک گوشی نوبتی بازی کنند.</p>
+ </div>
+ <div class="card">
+  <h2>🏆 امکانات بازی</h2>
+  <p class="muted">حرکت مهره‌ها، برخورد با مهره حریف، ورود به خانه پایانی، تاس انیمیشنی و گفت‌وگوی بازیکنان.</p>
  </div>
 </section>
 
 <section id="online" class="screen">
  <div class="card">
-  <h2>🌐 اتاق آنلاین</h2>
-  <p class="muted">برای ساخت اتاق، شناسه اتصال خودت را ایجاد کن و برای دوستت بفرست.</p>
-  <button class="primary" onclick="hostOnline()">ساخت اتاق جدید</button>
-  <div id="hostInfo" style="display:none;margin-top:15px">
-   <p>شناسه اتاق:</p>
+  <h2>🌐 ساخت اتاق آنلاین</h2>
+  <p class="muted">اتاق بساز و شناسه آن را برای دوستانت ارسال کن.</p>
+  <button class="btn primary" style="width:100%" onclick="hostOnline()">ساخت اتاق جدید</button>
+  <div id="hostInfo" hidden>
+   <p class="muted">شناسه اتاق شما:</p>
    <div id="roomCode"></div>
-   <button class="secondary" onclick="copyRoom()">کپی شناسه</button>
+   <button class="btn secondary" onclick="copyRoom()">کپی شناسه اتاق</button>
   </div>
  </div>
  <div class="card">
-  <h2>🚪 ورود به اتاق دوست</h2>
+  <h2>🚪 ورود به اتاق</h2>
   <input id="joinCode" placeholder="شناسه اتاق دوست">
-  <button class="primary" onclick="joinOnline()">ورود به اتاق</button>
+  <button class="btn primary" style="width:100%" onclick="joinOnline()">ورود به بازی</button>
  </div>
- <button class="secondary" onclick="goHome()">بازگشت</button>
- <p class="muted">اتصال آنلاین به اینترنت و سرویس PeerJS نیاز دارد. اگر سرویس در دسترس نباشد، بازی محلی همچنان قابل استفاده است.</p>
+ <button class="btn secondary" onclick="showScreen('home')">بازگشت</button>
+ <p class="muted">برای اتصال آنلاین به اینترنت و سرویس PeerJS نیاز است. پایداری اتصال به شبکه و سرویس ارتباطی بستگی دارد.</p>
 </section>
 
 <section id="game" class="screen">
  <div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
    <div>
-    <b>اتاق منچ</b>
-    <div class="muted" id="turnText">نوبت بازیکن قرمز</div>
+    <b>🏆 میدان مسابقه</b>
+    <div class="muted" id="turnText">نوبت قرمز</div>
    </div>
-   <button class="secondary" onclick="leaveGame()">خروج</button>
+   <span class="badge" id="gameMode">محلی</span>
+   <button class="btn danger" onclick="leaveGame()">خروج</button>
   </div>
  </div>
 
@@ -127,18 +257,18 @@ button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:poi
    <div id="board"></div>
    <div class="dice-row">
     <div id="dice">⚄</div>
-    <button class="primary" id="roll" onclick="rollDice()">🎲 انداختن تاس</button>
+    <button class="btn primary" id="roll" onclick="rollDice()">🎲 انداختن تاس</button>
    </div>
    <p class="muted" id="gameHint">برای شروع تاس بینداز. برای خروج مهره از خانه باید ۶ بیاوری.</p>
   </div>
 
   <div>
    <div class="card">
-    <h2>🏆 بازیکنان</h2>
+    <h2>👑 بازیکنان</h2>
     <div id="players"></div>
    </div>
    <div class="card">
-    <h2>💬 گفت‌وگوی اتاق</h2>
+    <h2>💬 گفت‌وگوی بازی</h2>
     <div id="chatMessages"></div>
     <div class="chat-send">
      <input id="chatInput" maxlength="300" placeholder="پیام بنویس...">
@@ -148,389 +278,684 @@ button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:poi
   </div>
  </div>
 </section>
+
 </main>
+
+<div class="footer">MIM LUDO PREMIUM · Designed by Amir Diyanatfar</div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const colors=["قرمز","سبز","زرد","آبی"];
-const cssColors=["red","green","yellow","blue"];
-const pieceColors=["redPiece","greenPiece","yellowPiece","bluePiece"];
+"use strict";
 
-// مسیر دور صفحه
-const path=[
- [6,1],[6,2],[6,3],[6,4],[6,5],
- [5,6],[4,6],[3,6],[2,6],[1,6],
- [0,6],[0,7],[0,8],
- [1,8],[2,8],[3,8],[4,8],[5,8],
- [6,9],[6,10],[6,11],[6,12],[6,13],
- [6,14],[7,14],[8,14],
- [8,13],[8,12],[8,11],[8,10],[8,9],
- [9,8],[10,8],[11,8],[12,8],[13,8],
- [14,8],[14,7],[14,6],
- [13,6],[12,6],[11,6],[10,6],[9,6],
- [8,5],[8,4],[8,3],[8,2],[8,1],
- [8,0],[7,0],[6,0]
+/* مسیر اصلی منچ */
+const PATH=[
+[6,1],[6,2],[6,3],[6,4],[6,5],
+[5,6],[4,6],[3,6],[2,6],[1,6],
+[0,6],[0,7],[0,8],
+[1,8],[2,8],[3,8],[4,8],[5,8],
+[6,9],[6,10],[6,11],[6,12],[6,13],
+[6,14],[7,14],[8,14],
+[8,13],[8,12],[8,11],[8,10],[8,9],
+[9,8],[10,8],[11,8],[12,8],[13,8],
+[14,8],[14,7],[14,6],
+[13,6],[12,6],[11,6],[10,6],[9,6],
+[8,5],[8,4],[8,3],[8,2],[8,1],
+[8,0],[7,0],[6,0]
 ];
 
-const starts=[0,13,26,39];
-let boardState,turn,dice,rolled,players,me,mode;
-let peer=null,connections=[],hostConnection=null,isHost=false;
-let roomId="",gameStarted=false;
-let playerName="بازیکن";
-let lastAction=0;
+const COLORS=["قرمز","سبز","زرد","آبی"];
+const CSS=["red","green","yellow","blue"];
+const PIECES=["redPiece","greenPiece","yellowPiece","bluePiece"];
+const START=[0,13,26,39];
 
-function show(id){
+const HOMES=[
+ {r:0,c:0},
+ {r:0,c:9},
+ {r:9,c:9},
+ {r:9,c:0}
+];
+
+const OFFSETS=[
+ [[2,2],[2,6],[6,2],[6,6]],
+ [[2,11],[2,15],[6,11],[6,15]],
+ [[11,11],[11,15],[15,11],[15,15]],
+ [[11,2],[11,6],[15,2],[15,6]]
+];
+
+const LANES=[
+ [[7,1],[7,2],[7,3],[7,4],[7,5]],
+ [[1,7],[2,7],[3,7],[4,7],[5,7]],
+ [[7,13],[7,12],[7,11],[7,10],[7,9]],
+ [[13,7],[12,7],[11,7],[10,7],[9,7]]
+];
+
+let state=null;
+let players=[];
+let me=0;
+let mode="local";
+let isHost=false;
+let peer=null;
+let connections=[];
+let hostConnection=null;
+let roomId="";
+let gameStarted=false;
+let playerName="بازیکن";
+let rollTimer=null;
+let waiting=false;
+
+/* ابزارهای عمومی */
+function $(id){return document.getElementById(id)}
+
+function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+ $(id).classList.add("active");
 }
-function goHome(){show("home")}
-function showOnline(){show("online")}
+
 function nameValue(){
- return document.getElementById("playerName").value.trim().slice(0,18)||"بازیکن";
+ return $("playerName").value.trim().slice(0,18)||"بازیکن";
 }
+
 function makeState(){
  return {
   pieces:Array.from({length:4},()=>[-1,-1,-1,-1]),
   turn:0,dice:0,rolled:false,
-  scores:[0,0,0,0]
+  scores:[0,0,0,0],
+  winner:null
  };
 }
+
+function activePlayers(){
+ return players.map((p,i)=>p?p.color:i).filter((v,i,a)=>players[v]);
+}
+
+function nextActive(color){
+ const list=players.map((p,i)=>p?i:-1).filter(i=>i>=0);
+ if(!list.length)return color;
+ const idx=list.indexOf(color);
+ return list[(idx+1)%list.length];
+}
+
+/* شروع بازی محلی */
 function startLocal(){
- playerName=nameValue();
+ cleanConnection();
  mode="local";isHost=true;me=0;
+ playerName=nameValue();
  players=[
   {name:playerName,color:0},
   {name:"بازیکن سبز",color:1},
   {name:"بازیکن زرد",color:2},
   {name:"بازیکن آبی",color:3}
  ];
- boardState=makeState();
- turn=0;dice=0;rolled=false;
- connections=[];
+ state=makeState();
  startGame();
 }
+
+/* راه اندازی بازی */
 function startGame(){
  gameStarted=true;
- show("game");
+ waiting=false;
+ $("gameMode").textContent=mode==="local"?"محلی":"آنلاین";
+ $("chatMessages").innerHTML="";
+ $("dice").textContent="⚄";
+ $("gameHint").textContent="برای شروع تاس بینداز.";
+ showScreen("game");
  renderPlayers();
  renderBoard();
  updateTurn();
- addSystem("بازی شروع شد. موفق باشید!");
+ addSystem("به میدان MIM LUDO خوش آمدید!");
 }
-function renderPlayers(){
- const el=document.getElementById("players");
- el.innerHTML="";
- players.forEach((p,i)=>{
-  const div=document.createElement("div");
-  div.className="player"+(i===turn?" active":"");
-  const dot=document.createElement("span");
-  dot.className="dot-color "+cssColors[p.color];
-  const name=document.createElement("span");
-  name.textContent=p.name;
-  div.append(dot,name);
-  el.append(div);
- });
-}
+
+/* ساخت صفحه بازی */
 function renderBoard(){
- const b=document.getElementById("board");
- b.innerHTML="";
+ const board=$("board");
+ board.innerHTML="";
  const cells={};
- function cell(r,c,cls=""){
+
+ function makeCell(r,c,cls=""){
   const d=document.createElement("div");
   d.className="cell "+cls;
   d.style.gridRow=r+1;
   d.style.gridColumn=c+1;
-  b.append(d);return d;
+  board.appendChild(d);
+  return d;
  }
- // خانه‌های شروع
- const zones=[
-  {r:0,c:0,color:"red"},
-  {r:0,c:9,color:"green"},
-  {r:9,c:9,color:"yellow"},
-  {r:9,c:0,color:"blue"}
- ];
- zones.forEach(z=>{
-  const d=cell(z.r,z.c,"home "+z.color);
+
+ // خانه های چهار رنگ
+ HOMES.forEach((z,i)=>{
+  const d=makeCell(z.r,z.c,"home "+CSS[i]);
   const inner=document.createElement("div");
   inner.className="home-inner";
-  for(let i=0;i<4;i++){
+  for(let k=0;k<4;k++){
    const dot=document.createElement("div");
    dot.className="dot";
-   inner.append(dot);
+   inner.appendChild(dot);
   }
-  d.append(inner);
+  d.appendChild(inner);
  });
- // مسیر
- path.forEach((p,i)=>{
-  const d=cell(p[0],p[1],"");
-  d.style.background="#f7f8f8";
+
+ // مسیر اصلی
+ PATH.forEach((p,i)=>{
+  const d=makeCell(p[0],p[1]);
+  cells[p[0]+","+p[1]]=d;
   if(i===0||i===13||i===26||i===39){
-   d.style.background=["#e95151","#27ae75","#f3c74e","#4389e7"][Math.floor(i/13)];
+   d.style.background=["#e95151","#27ae75","#f3c74e","#4389e7"][i/13];
   }
-  cells[i]=d;
  });
+
+ // مسیر پایانی
+ LANES.forEach((lane,i)=>{
+  lane.forEach(([r,c])=>{
+   const d=makeCell(r,c,"lane "+CSS[i]);
+   cells[r+","+c]=d;
+  });
+ });
+
  // مرکز
- const center=cell(6,6,"center");
+ const center=makeCell(6,6,"center");
  center.style.gridRow="7 / 10";
  center.style.gridColumn="7 / 10";
  center.style.display="flex";
  center.style.alignItems="center";
  center.style.justifyContent="center";
- center.innerHTML="<span style='font-size:clamp(10px,3vw,23px);font-weight:bold;color:white;text-shadow:0 2px 4px #333'>منچ</span>";
+ center.innerHTML="<span style='font-weight:bold;font-size:clamp(10px,3vw,23px);color:white;text-shadow:0 2px 5px #333'>MIM</span>";
 
- // مسیرهای پایانی رنگی
- const lanes=[
-  [[7,1],[7,2],[7,3],[7,4],[7,5]],
-  [[1,7],[2,7],[3,7],[4,7],[5,7]],
-  [[7,13],[7,12],[7,11],[7,10],[7,9]],
-  [[13,7],[12,7],[11,7],[10,7],[9,7]]
- ];
- lanes.forEach((lane,i)=>{
-  lane.forEach(([r,c])=>{
-   const d=cell(r,c,cssColors[i]);
-   d.style.opacity=".85";
-  });
- });
- // مهره‌ها
+ // جمع کردن مهره های هم خانه
+ const grouped={};
+
  for(let color=0;color<4;color++){
   for(let p=0;p<4;p++){
-   const pos=boardState.pieces[color][p];
-   let parent;
+   const pos=state.pieces[color][p];
+   let key,r,c;
+
    if(pos<0){
-    const base=zones[color];
-    const offsets=[
-     [[2,2],[2,6],[6,2],[6,6]],
-     [[2,11],[2,15],[6,11],[6,15]],
-     [[11,11],[11,15],[15,11],[15,15]],
-     [[11,2],[11,6],[15,2],[15,6]]
-    ];
-    const [r,c]=offsets[color][p];
-    parent=cell(r-1,c-1,"");
-    parent.style.background="transparent";
-    parent.style.border="0";
+    [r,c]=OFFSETS[color][p];
+    r--;c--;
+    key="home-"+color+"-"+p;
+   }else if(pos<52){
+    const idx=(START[color]+pos)%52;
+    [r,c]=PATH[idx];
+    key="path-"+idx;
    }else{
-    const index=(starts[color]+Math.min(pos,51))%52;
-    const [r,c]=path[index];
-    parent=cell(r,c,"");
-    parent.style.background="transparent";
-    parent.style.border="0";
+    [r,c]=LANES[color][pos-52];
+    key="lane-"+color+"-"+(pos-52);
    }
-   const piece=document.createElement("button");
-   piece.className="piece "+pieceColors[color];
-   piece.title=colors[color]+" "+(p+1);
-   piece.style.position="absolute";
-   piece.style.inset="12%";
-   piece.style.width="76%";
-   piece.style.height="76%";
-   piece.onclick=()=>movePiece(color,p);
-   parent.append(piece);
+
+   if(!grouped[key])grouped[key]=[];
+   grouped[key].push({color,p,r,c,pos});
   }
  }
+
+ Object.values(grouped).forEach(group=>{
+  const first=group[0];
+  const parent=makeCell(first.r,first.c);
+  parent.style.background="transparent";
+  parent.style.border="0";
+  parent.style.overflow="visible";
+
+  group.forEach((item,index)=>{
+   const piece=document.createElement("button");
+   piece.className="piece "+PIECES[item.color];
+   piece.title=COLORS[item.color]+" "+(item.p+1);
+   piece.setAttribute("aria-label",piece.title);
+   piece.style.zIndex=5+index;
+   if(group.length>1){
+    const shift=(index-(group.length-1)/2)*13;
+    piece.style.transform="translate("+shift+"%, "+shift+"%) scale(.78)";
+   }
+   if(state.rolled&&state.turn===item.color&&canMove(item.color,item.p)){
+    piece.classList.add("movable");
+   }
+   piece.onclick=()=>movePiece(item.color,item.p);
+   parent.appendChild(piece);
+  });
+ });
 }
+
+/* بازیکنان */
+function renderPlayers(){
+ const el=$("players");
+ el.innerHTML="";
+ players.forEach((p,i)=>{
+  if(!p)return;
+  const div=document.createElement("div");
+  div.className="player"+(i===state.turn?" active":"");
+  const dot=document.createElement("span");
+  dot.className="dot-color "+CSS[i];
+  const name=document.createElement("span");
+  name.textContent=p.name;
+  const score=document.createElement("small");
+  score.textContent=state.scores[i]+"/4";
+  div.append(dot,name,score);
+  el.appendChild(div);
+ });
+}
+
 function updateTurn(){
- document.getElementById("turnText").textContent="نوبت: "+colors[turn];
- document.getElementById("roll").disabled=rolled || (mode==="online"&&turn!==me);
- document.getElementById("roll").style.opacity=document.getElementById("roll").disabled?".5":"1";
+ if(!state)return;
+ const name=players[state.turn]?.name||COLORS[state.turn];
+ $("turnText").textContent="نوبت: "+name+" ("+COLORS[state.turn]+")";
+ const myTurn=mode==="local"||state.turn===me;
+ $("roll").disabled=state.rolled||!myTurn||!!state.winner||waiting;
  renderPlayers();
 }
+
+/* قوانین حرکت */
+function canMove(color,piece){
+ if(!state||!state.rolled)return false;
+ const pos=state.pieces[color][piece];
+ if(pos<0)return state.dice===6;
+ return pos<56&&pos+state.dice<=56;
+}
+
+function hasMove(color){
+ return state.pieces[color].some((pos)=>{
+  if(pos<0)return state.dice===6;
+  return pos<56&&pos+state.dice<=56;
+ });
+}
+
+/* تاس */
 function rollDice(){
- if(rolled)return;
- if(mode==="online"&&turn!==me)return;
- const btn=document.getElementById("roll");
+ if(!state||state.rolled||state.winner||waiting)return;
+ if(mode==="online"&&state.turn!==me)return;
+
+ if(mode==="online"&&!isHost){
+  sendNetwork({type:"action",action:"roll",color:me});
+  return;
+ }
+
+ animateDice(()=>{
+  state.dice=Math.floor(Math.random()*6)+1;
+  state.rolled=true;
+  $("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][state.dice];
+  $("gameHint").textContent="عدد تاس: "+state.dice+" | مهره موردنظر را انتخاب کن.";
+  renderBoard();
+  updateTurn();
+
+  if(!hasMove(state.turn)){
+   $("gameHint").textContent="حرکت مجاز نداری؛ نوبت بعدی...";
+   setTimeout(()=>{
+    if(!gameStarted||state.winner)return;
+    state.rolled=false;
+    state.dice=0;
+    state.turn=nextActive(state.turn);
+    $("dice").textContent="⚄";
+    syncState();
+    renderBoard();
+    updateTurn();
+   },900);
+  }
+  syncState();
+ });
+}
+
+function animateDice(callback){
+ const diceEl=$("dice");
+ const btn=$("roll");
  btn.disabled=true;
+ diceEl.classList.add("rolling");
  let count=0;
- const anim=setInterval(()=>{
-  document.getElementById("dice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][Math.floor(Math.random()*6)];
+ const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ clearInterval(rollTimer);
+ rollTimer=setInterval(()=>{
+  diceEl.textContent=faces[Math.floor(Math.random()*6)];
   count++;
-  if(count>9){
-   clearInterval(anim);
-   dice=Math.floor(Math.random()*6)+1;
-   document.getElementById("dice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][dice-1];
-   rolled=true;
-   document.getElementById("gameHint").textContent="عدد تاس: "+dice+" | مهره موردنظر را انتخاب کن.";
-   const canMove=boardState.pieces[turn].some(pos=>pos<51?(pos>=0||dice===6):false);
-   if(!canMove){
-    setTimeout(nextTurn,700);
-   }
-   syncState();
+  if(count>=12){
+   clearInterval(rollTimer);
+   diceEl.classList.remove("rolling");
+   callback();
   }
  },65);
 }
+
+/* حرکت مهره */
 function movePiece(color,piece){
- if(!rolled||color!==turn)return;
- if(mode==="online"&&turn!==me)return;
- let pos=boardState.pieces[color][piece];
- if(pos<0){
-  if(dice!==6)return;
-  pos=0;
- }else{
-  pos+=dice;
-  if(pos>56)return;
+ if(!state||!state.rolled||state.winner)return;
+ if(color!==state.turn)return;
+ if(mode==="online"&&color!==me)return;
+
+ if(!canMove(color,piece)){
+  $("gameHint").textContent="این مهره امکان حرکت ندارد.";
+  return;
  }
- boardState.pieces[color][piece]=pos;
- // برخورد با مهره حریف در مسیر اصلی
- if(pos<51){
-  const absolute=(starts[color]+pos)%52;
+
+ if(mode==="online"&&!isHost){
+  sendNetwork({type:"action",action:"move",color,piece});
+  return;
+ }
+
+ const old=state.pieces[color][piece];
+ let next=old<0?0:old+state.dice;
+ if(next>56)return;
+
+ state.pieces[color][piece]=next;
+
+ // برخورد با حریف در مسیر اصلی
+ if(next<52){
+  const absolute=(START[color]+next)%52;
   for(let c=0;c<4;c++){
    if(c===color)continue;
    for(let p=0;p<4;p++){
-    const other=boardState.pieces[c][p];
-    if(other>=0&&other<51&&(starts[c]+other)%52===absolute){
-     boardState.pieces[c][p]=-1;
-     addSystem("یک مهره به خانه برگشت!");
+    const other=state.pieces[c][p];
+    if(other>=0&&other<52&&(START[c]+other)%52===absolute){
+     state.pieces[c][p]=-1;
+     addSystem("💥 مهره "+COLORS[c]+" به خانه برگشت!");
     }
    }
   }
  }
- if(pos===56){
-  boardState.scores[color]++;
-  addSystem(colors[color]+" یک مهره را به خانه رساند!");
+
+ if(old<0)addSystem("🚀 مهره "+COLORS[color]+" وارد بازی شد.");
+ if(next===56){
+  state.scores[color]++;
+  addSystem("🏆 یک مهره "+COLORS[color]+" به مقصد رسید!");
  }
- const six=dice===6;
- rolled=false;dice=0;
- if(boardState.pieces[color].every(v=>v===56)){
-  addSystem("🏆 "+colors[color]+" برنده بازی شد!");
-  document.getElementById("gameHint").textContent=colors[color]+" برنده شد!";
+
+ const six=state.dice===6;
+ state.rolled=false;
+ state.dice=0;
+
+ if(state.pieces[color].every(v=>v===56)){
+  state.winner=color;
+  addSystem("🏆 "+COLORS[color]+" قهرمان بازی شد!");
+  $("gameHint").textContent="🎉 "+COLORS[color]+" برنده مسابقه شد!";
  }else if(!six){
-  nextTurn();
+  state.turn=nextActive(color);
+  $("gameHint").textContent="نوبت "+COLORS[state.turn];
  }else{
-  addSystem("شش آوردی! دوباره تاس بینداز.");
+  $("gameHint").textContent="🎉 شش آوردی! دوباره تاس بینداز.";
  }
- renderBoard();updateTurn();syncState();
+
+ $("dice").textContent="⚄";
+ renderBoard();
+ updateTurn();
+ syncState();
 }
-function nextTurn(){
- turn=(turn+1)%4;
- rolled=false;dice=0;
- document.getElementById("dice").textContent="⚄";
- document.getElementById("gameHint").textContent="نوبت "+colors[turn];
- updateTurn();syncState();
+
+/* همگام سازی */
+function getSnapshot(){
+ return {
+  state:JSON.parse(JSON.stringify(state)),
+  players:JSON.parse(JSON.stringify(players))
+ };
 }
+
+function applySnapshot(data){
+ if(!data||!data.state||!Array.isArray(data.players))return;
+ state=data.state;
+ players=data.players;
+ renderBoard();
+ updateTurn();
+ if(state.winner!==null){
+  $("gameHint").textContent="🏆 "+COLORS[state.winner]+" برنده بازی شد!";
+ }
+}
+
+function syncState(){
+ if(mode!=="online"||!isHost)return;
+ const data={type:"state",...getSnapshot()};
+ connections.forEach(c=>{
+  try{if(c.open)c.send(data)}catch(e){}
+ });
+}
+
+function sendNetwork(data){
+ if(isHost){
+  handleHostAction(data);
+ }else if(hostConnection&&hostConnection.open){
+  hostConnection.send(data);
+ }else{
+  addSystem("اتصال به میزبان برقرار نیست.");
+ }
+}
+
+/* پردازش عملیات در میزبان */
+function handleHostAction(data){
+ if(!isHost||!data)return;
+
+ if(data.type==="action"){
+  if(data.color!==state.turn||state.winner)return;
+  if(data.action==="roll"&&!state.rolled){
+   rollDice();
+   return;
+  }
+  if(data.action==="move"&&state.rolled&&Number.isInteger(data.piece)){
+   const oldMode=mode;
+   mode="local";
+   movePiece(data.color,data.piece);
+   mode=oldMode;
+   return;
+  }
+ }
+
+ if(data.type==="chat"){
+  displayChat(data);
+  broadcast(data);
+ }
+}
+
+function broadcast(data){
+ connections.forEach(c=>{
+  try{if(c.open)c.send(data)}catch(e){}
+ });
+}
+
+/* اتصال PeerJS */
+function hostOnline(){
+ if(!window.Peer){
+  alert("کتابخانه ارتباط آنلاین بارگذاری نشده است.");
+  return;
+ }
+ cleanConnection();
+ playerName=nameValue();
+ mode="online";isHost=true;me=0;
+ players=[{name:playerName,color:0},null,null,null];
+ state=makeState();
+
+ $("connection").textContent="● در حال ساخت اتاق...";
+ peer=new Peer();
+
+ peer.on("open",id=>{
+  roomId=id;
+  $("roomCode").textContent=id;
+  $("hostInfo").hidden=false;
+  $("connection").textContent="● میزبان اتاق";
+  startGame();
+  addSystem("اتاق ساخته شد. شناسه را برای دوستانت بفرست.");
+ });
+
+ peer.on("connection",conn=>{
+  const slot=players.findIndex((p,i)=>i>0&&!p);
+  if(slot<0){
+   conn.on("open",()=>conn.send({type:"full"}));
+   setTimeout(()=>conn.close(),1000);
+   return;
+  }
+
+  connections.push(conn);
+
+  conn.on("open",()=>{
+   conn.send({
+    type:"welcome",slot,
+    ...getSnapshot()
+   });
+  });
+
+  conn.on("data",data=>{
+   if(data.type==="join"){
+    players[slot]={name:String(data.name||"بازیکن").slice(0,18),color:slot};
+    conn.send({type:"welcome",slot,...getSnapshot()});
+    addSystem("👤 "+players[slot].name+" وارد اتاق شد.");
+    renderPlayers();
+    syncState();
+   }
+   else if(data.type==="chat"){
+    const safe={
+     type:"chat",
+     name:players[slot]?.name||"بازیکن",
+     text:String(data.text||"").slice(0,300)
+    };
+    displayChat(safe);
+    broadcast(safe);
+   }
+   else if(data.type==="action"){
+    if(data.color!==slot)return;
+    handleHostAction(data);
+   }
+  });
+
+  conn.on("close",()=>{
+   addSystem("ارتباط بازیکن قطع شد.");
+  });
+ });
+
+ peer.on("error",e=>{
+  $("connection").textContent="● خطای اتصال";
+  alert("خطای اتصال: "+e.type);
+ });
+}
+
+function joinOnline(){
+ if(!window.Peer){
+  alert("کتابخانه ارتباط آنلاین بارگذاری نشده است.");
+  return;
+ }
+
+ const id=$("joinCode").value.trim();
+ if(!id){alert("شناسه اتاق را وارد کن.");return}
+
+ cleanConnection();
+ playerName=nameValue();
+ mode="online";isHost=false;
+ $("connection").textContent="● در حال اتصال...";
+
+ peer=new Peer();
+
+ peer.on("open",()=>{
+  hostConnection=peer.connect(id,{reliable:true});
+
+  hostConnection.on("open",()=>{
+   hostConnection.send({type:"join",name:playerName});
+   $("connection").textContent="● متصل";
+  });
+
+  hostConnection.on("data",data=>{
+   if(data.type==="full"){
+    alert("ظرفیت اتاق تکمیل است.");
+    return;
+   }
+
+   if(data.type==="welcome"){
+    me=data.slot;
+    players=data.players;
+    state=data.state;
+    startGame();
+    $("connection").textContent="● آنلاین";
+   }
+   else if(data.type==="state"){
+    applySnapshot(data);
+   }
+   else if(data.type==="chat"){
+    displayChat(data);
+   }
+  });
+
+  hostConnection.on("close",()=>{
+   $("connection").textContent="● ارتباط قطع شد";
+   addSystem("ارتباط با میزبان قطع شد.");
+  });
+
+  hostConnection.on("error",()=>{
+   alert("اتصال به اتاق برقرار نشد.");
+  });
+ });
+
+ peer.on("error",e=>{
+  $("connection").textContent="● خطای اتصال";
+  alert("خطای اتصال: "+e.type);
+ });
+}
+
+function cleanConnection(){
+ clearInterval(rollTimer);
+ if(peer){
+  try{peer.destroy()}catch(e){}
+ }
+ peer=null;
+ connections=[];
+ hostConnection=null;
+}
+
+function leaveGame(){
+ gameStarted=false;
+ cleanConnection();
+ mode="local";
+ isHost=false;
+ waiting=false;
+ $("connection").textContent="● آماده بازی";
+ $("hostInfo").hidden=true;
+ showScreen("home");
+}
+
+/* چت */
 function addSystem(text){
  const d=document.createElement("div");
  d.className="msg system";
  d.textContent="✦ "+text;
- const box=document.getElementById("chatMessages");
- box.append(d);box.scrollTop=box.scrollHeight;
+ $("chatMessages").appendChild(d);
+ $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-function sendChat(){
- const input=document.getElementById("chatInput");
- const text=input.value.trim();
- if(!text)return;
- const data={type:"chat",name:playerName,text};
- if(mode==="online")sendNetwork(data);
- displayChat(data);
- input.value="";
-}
+
 function displayChat(data){
  const d=document.createElement("div");
  d.className="msg";
  const b=document.createElement("b");
- b.textContent=data.name+": ";
- d.append(b,document.createTextNode(data.text));
- const box=document.getElementById("chatMessages");
- box.append(d);box.scrollTop=box.scrollHeight;
+ b.textContent=(data.name||"بازیکن")+": ";
+ d.append(b,document.createTextNode(data.text||""));
+ $("chatMessages").appendChild(d);
+ $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-document.getElementById("chatInput").addEventListener("keydown",e=>{
+
+function sendChat(){
+ const input=$("chatInput");
+ const text=input.value.trim().slice(0,300);
+ if(!text)return;
+
+ const data={type:"chat",name:playerName,text};
+
+ if(mode==="online"){
+  if(isHost){
+   displayChat(data);
+   broadcast(data);
+  }else if(hostConnection&&hostConnection.open){
+   hostConnection.send(data);
+  }else{
+   addSystem("اتصال چت برقرار نیست.");
+  }
+ }else{
+  displayChat(data);
+ }
+ input.value="";
+}
+
+$("chatInput").addEventListener("keydown",e=>{
  if(e.key==="Enter")sendChat();
 });
-function leaveGame(){
- gameStarted=false;
- if(peer){peer.destroy();peer=null}
- connections=[];hostConnection=null;
- show("home");
- document.getElementById("connection").textContent="● حالت محلی";
-}
-function syncState(){
- if(mode!=="online"||!isHost)return;
- const data={type:"state",state:{pieces:boardState.pieces,turn,dice,rolled,scores:boardState.scores},players};
- connections.forEach(c=>{try{c.send(data)}catch(e){}});
-}
-function sendNetwork(data){
- if(isHost){
-  connections.forEach(c=>{try{c.send(data)}catch(e){}});
- }else if(hostConnection){
-  try{hostConnection.send(data)}catch(e){}
+
+/* کپی شناسه */
+function copyRoom(){
+ if(!roomId)return;
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(roomId)
+   .then(()=>alert("شناسه اتاق کپی شد."))
+   .catch(()=>prompt("شناسه اتاق:",roomId));
+ }else{
+  prompt("شناسه اتاق:",roomId);
  }
 }
-function hostOnline(){
- if(!window.Peer){alert("سرویس ارتباط آنلاین بارگذاری نشد.");return}
- playerName=nameValue();
- mode="online";isHost=true;me=0;
- peer=new Peer();
- peer.on("open",id=>{
-  roomId=id;
-  document.getElementById("roomCode").textContent=id;
-  document.getElementById("hostInfo").style.display="block";
-  document.getElementById("connection").textContent="● منتظر بازیکنان";
-  players=[{name:playerName,color:0}];
-  boardState=makeState();turn=0;rolled=false;dice=0;
-  startGame();
-  addSystem("اتاق ساخته شد. شناسه را برای دوستانت بفرست.");
- });
- peer.on("connection",conn=>{
-  if(players.length>=4){conn.close();return}
-  connections.push(conn);
-  conn.on("open",()=>{
-   const slot=players.length;
-   players.push({name:"بازیکن "+(slot+1),color:slot});
-   conn.send({type:"welcome",slot,players,state:{pieces:boardState.pieces,turn,dice,rolled,scores:boardState.scores}});
-   renderPlayers();
-   addSystem("بازیکن جدید وارد اتاق شد.");
-  });
-  conn.on("data",data=>{
-   if(data.type==="chat"){
-    displayChat(data);sendNetwork(data);
-   }
-   if(data.type==="move"&&Number.isInteger(data.color)&&data.color===turn){
-    boardState.pieces=data.state.pieces;
-    turn=data.state.turn;rolled=data.state.rolled;dice=data.state.dice;
-    renderBoard();updateTurn();syncState();
-   }
-   if(data.type==="roll"&&turn===data.color&&!rolled){
-    dice=data.dice;rolled=true;
-    document.getElementById("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
-    updateTurn();syncState();
-   }
-  });
-  conn.on("close",()=>addSystem("ارتباط یک بازیکن قطع شد."));
- });
- peer.on("error",e=>alert("خطای اتصال: "+e.type));
-}
-function joinOnline(){
- if(!window.Peer){alert("سرویس ارتباط آنلاین بارگذاری نشد.");return}
- const id=document.getElementById("joinCode").value.trim();
- if(!id){alert("شناسه اتاق را وارد کن.");return}
- playerName=nameValue();mode="online";isHost=false;
- peer=new Peer();
- peer.on("open",()=>{
-  hostConnection=peer.connect(id);
-  hostConnection.on("open",()=>{
-   document.getElementById("connection").textContent="● متصل به اتاق";
-  });
-  hostConnection.on("data",data=>{
-   if(data.type==="welcome"){
-    me=data.slot;players=data.players;
-    boardState={pieces:data.state.pieces,turn:data.state.turn,dice:data.state.dice,rolled:data.state.rolled,scores:data.state.scores};
-    turn=data.state.turn;dice=data.state.dice;rolled=data.state.rolled;
-    startGame();
-    document.getElementById("connection").textContent="● آنلاین";
-   }
-   if(data.type==="state"){
-    players=data.players;
-    boardState=data.state;turn=data.state.turn;
-    dice=data.state.dice;rolled=data.state.rolled;
-    renderBoard();updateTurn();
-   }
-   if(data.type==="chat")displayChat(data);
-  });
-  hostConnection.on("error",()=>alert("اتصال به اتاق برقرار نشد."));
-  hostConnection.on("close",()=>addSystem("ارتباط با میزبان قطع شد."));
- });
- peer.on("error",e=>alert("خطای اتصال: "+e.type));
-}
-function copyRoom(){
- if(roomId)navigator.clipboard?.writeText(roomId).then(()=>alert("شناسه کپی شد")).catch(()=>alert(roomId));
-}
+
+/* شروع اولیه */
+$("connection").textContent="● آماده بازی";
 </script>
 </body>
 </html>

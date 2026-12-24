@@ -1,44 +1,269 @@
 
-<div class="start" id="start">
-  <div class="startArtwork"></div>
-
-  <div class="startControls">
-    <div class="startLive">
-      <span class="liveDot"></span>
-      پیش‌نمایش میدان نبرد
-      <span class="seasonTag">فصل اول</span>
-    </div>
-
-    <div class="startActions">
-      <div class="commander">
-        <span class="commanderIcon">⚔</span>
-        <span>
-          <small>فرمانده و قهرمان داستان</small>
-          <strong>سردار بلوچ امیر دیانت‌فر</strong>
-        </span>
-      </div>
-
-      <p class="storyText">
-        روستای تاریخی در محاصره دشمن است.
-        سوار شو، در کنار یارانت بجنگ و مردم را نجات بده.
-      </p>
-
-      <div class="qualitySelect">
-        <span>کیفیت گرافیک</span>
-        <select id="quality">
-          <option value="auto">خودکار</option>
-          <option value="ultra">Ultra | سینمایی</option>
-          <option value="performance">Performance | روان</option>
-        </select>
-      </div>
-
-      <button class="play" id="play">
-        ورود به میدان نبرد ⚔
-      </button>
-
-      <div class="creator">
-        ساخته‌شده توسط امیر دیانت‌فر
-      </div>
-    </div>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سواران بلوچ | دفاع از روستا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#18251e;color:white;font-family:Tahoma}
+#game{position:fixed;inset:0}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.panel{background:#101b1ddd;border:1px solid #d5b66d;border-radius:12px;padding:10px;font-size:12px}
+.top{position:absolute;top:12px;right:10px;left:10px;display:flex;justify-content:space-between;gap:8px}
+#mission{position:absolute;top:80px;right:10px;line-height:2}
+#message{position:absolute;top:42%;width:100%;text-align:center;font-size:18px;font-weight:bold;text-shadow:0 2px 6px black}
+.controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:15px;pointer-events:none}
+#joy{width:120px;height:120px;border:2px solid #ffffff99;border-radius:50%;background:#0007;position:relative;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:44px;height:44px;left:36px;top:36px;background:#d6b36a;border-radius:50%}
+.buttons{display:grid;grid-template-columns:repeat(2,65px);gap:9px;pointer-events:auto}
+button{height:60px;border:1px solid #fff8;border-radius:15px;background:#936b32;color:white;font-weight:bold;font-family:Tahoma}
+#start{position:fixed;inset:0;background:linear-gradient(#09120dcc,#101c16f5);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:5}
+.card{max-width:400px;border:1px solid #d7b76b;border-radius:22px;padding:25px;background:#14221eeF}
+h1{color:#e8c77d;font-size:30px}
+.play{width:220px;background:#d8b56b;color:#241b0d;font-size:17px}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div class="top">
+  <div class="panel">🐎 سواران بلوچ<br>فرمانده: امیر دیانت‌فر</div>
+  <div class="panel">❤️ سلامتی: <span id="hp">100</span><br>⭐ امتیاز: <span id="score">0</span></div>
+ </div>
+ <div id="mission" class="panel">
+  مأموریت: دفاع از روستا<br>
+  دشمنان: <span id="enemies">5</span><br>
+  مردم نجات‌یافته: <span id="saved">0</span> / 5
+ </div>
+ <div id="message"></div>
+ <div class="controls">
+  <div id="joy"><div id="stick"></div></div>
+  <div class="buttons">
+   <button id="attack">⚔️ حمله</button>
+   <button id="rescue">🤝 نجات</button>
+   <button id="jump">⬆️ پرش</button>
+   <button id="run">🏇 سرعت</button>
   </div>
+ </div>
 </div>
+
+<div id="start">
+ <div class="card">
+  <div style="font-size:55px">🐎</div>
+  <h1>سواران بلوچ</h1>
+  <h3>دفاع از روستا</h3>
+  <p>با اسب به میدان برو، دشمنان را شکست بده و مردم روستا را نجات بده.</p>
+  <p style="color:#e8c77d">طراح و سازنده: امیر دیانت‌فر</p>
+  <button class="play" id="play">شروع بازی</button>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9ab5bd);
+scene.fog=new THREE.Fog(0x9ab5bd,35,100);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
+camera.position.set(0,8,12);
+
+const renderer=new THREE.WebGLRenderer({antialias:false});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,.85));
+renderer.shadowMap.enabled=false;
+$('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x776044,2));
+const sun=new THREE.DirectionalLight(0xffe3b2,2);
+sun.position.set(-10,20,10);
+scene.add(sun);
+
+const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.9});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x9b865b));
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+function box(x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));
+ m.position.set(x,y,z);scene.add(m);return m;
+}
+function sphere(x,y,z,r,color){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(color));
+ m.position.set(x,y,z);scene.add(m);return m;
+}
+
+// روستای تاریخی
+for(let i=0;i<13;i++){
+ let x=(Math.random()-.5)*48,z=(Math.random()-.5)*48;
+ if(Math.abs(x)<8&&Math.abs(z)<8)continue;
+ const w=2+Math.random()*2,h=2+Math.random()*1.5;
+ box(x,h/2,z,w,h,w,0xb58d5b);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(w*.85,.9,4),mat(0x79513a));
+ roof.position.set(x,h+.4,z);roof.rotation.y=Math.PI/4;scene.add(roof);
+ box(x,h*.35,z+w*.51,.6,1,.08,0x513524);
+}
+// درخت‌ها
+for(let i=0;i<35;i++){
+ const x=(Math.random()-.5)*85,z=(Math.random()-.5)*85;
+ if(Math.abs(x)<10&&Math.abs(z)<10)continue;
+ box(x,.8,z,.35,1.6,.35,0x68472c);
+ sphere(x,2,z,.9,0x536d3d);
+}
+
+// اسب و سوارکار
+const horse=new THREE.Group();
+scene.add(horse);
+const body=sphere(0,1,0,.8,0x69452d);
+body.scale.set(1.4,.65,.65);
+const neck=sphere(0,1.55,-.48,.35,0x69452d);
+neck.scale.set(.55,1.2,.65);
+const head=sphere(0,2.1,-.72,.3,0x503322);
+const rider=sphere(0,2.15,.1,.38,0x302a25);
+rider.scale.set(.8,1.2,.7);
+const turban=sphere(0,2.55,.08,.28,0xe5d5ae);
+for(let x of [-.5,.5]){
+ for(let z of [-.38,.38]){
+  const leg=box(x,.5,z,.18,.9,.18,0x382a20);
+  horse.add(leg);
+ }
+}
+horse.position.set(0,0,0);
+
+// شخصیت‌ها
+function person(x,z,color){
+ const g=new THREE.Group();
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.65,3,6),mat(color));
+ torso.position.y=1;g.add(torso);
+ const head=sphere(0,1.65,0,.23,0xb98c66);
+ g.add(head);g.position.set(x,0,z);scene.add(g);return g;
+}
+const villagers=[];
+for(let i=0;i<5;i++){
+ villagers.push({mesh:person(-5+i*2, -7,0x477d75),saved:false});
+}
+const enemies=[];
+for(let i=0;i<5;i++){
+ enemies.push({mesh:person(-10+i*5,-18,0x672c25),alive:true});
+}
+
+let started=false,hp=100,score=0,saved=0;
+let joyX=0,joyY=0,speed=6;
+let attacking=false;
+
+function msg(t){
+ $('message').textContent=t;
+ setTimeout(()=>{$('message').textContent=''},1800);
+}
+function updateHUD(){
+ $('hp').textContent=hp;
+ $('score').textContent=score;
+ $('saved').textContent=saved;
+ $('enemies').textContent=enemies.filter(e=>e.alive).length;
+}
+function attack(){
+ if(!started)return;
+ let hit=false;
+ enemies.forEach(e=>{
+  if(!e.alive)return;
+  if(e.mesh.position.distanceTo(horse.position)<4){
+   e.alive=false;e.mesh.visible=false;
+   score+=100;hit=true;
+  }
+ });
+ if(hit)msg('⚔️ دشمن شکست خورد!');
+ else msg('به دشمن نزدیک‌تر شو!');
+ updateHUD();
+ checkWin();
+}
+function rescue(){
+ if(!started)return;
+ let v=villagers.find(v=>!v.saved&&v.mesh.position.distanceTo(horse.position)<4);
+ if(v){
+  v.saved=true;v.mesh.visible=false;saved++;score+=50;
+  msg('🤝 یکی از مردم نجات پیدا کرد!');
+ }else msg('به مردم روستا نزدیک شو!');
+ updateHUD();checkWin();
+}
+function checkWin(){
+ if(saved===5&&enemies.every(e=>!e.alive)){
+  msg('🏆 پیروزی! روستا نجات یافت!');
+ }
+}
+$('attack').onclick=attack;
+$('rescue').onclick=rescue;
+$('jump').onclick=()=>{if(started){horse.position.y=1;setTimeout(()=>horse.position.y=0,450)}};
+$('run').onpointerdown=()=>speed=11;
+$('run').onpointerup=$('run').onpointercancel=()=>speed=6;
+
+$('play').onclick=()=>{
+ $('start').style.display='none';
+ started=true;msg('از روستا دفاع کن!');
+};
+
+const joy=$('joy'),stick=$('stick');
+let pointer=null;
+joy.onpointerdown=e=>{
+ pointer=e.pointerId;joy.setPointerCapture(pointer);move(e);
+};
+joy.onpointermove=e=>{if(pointer===e.pointerId)move(e)};
+function move(e){
+ const r=joy.getBoundingClientRect();
+ let x=e.clientX-r.left-r.width/2;
+ let y=e.clientY-r.top-r.height/2;
+ let d=Math.hypot(x,y);
+ if(d>38){x=x/d*38;y=y/d*38}
+ joyX=x/38;joyY=y/38;
+ stick.style.left=(38+x)+'px';
+ stick.style.top=(38+y)+'px';
+}
+function reset(){
+ pointer=null;joyX=joyY=0;
+ stick.style.left='36px';stick.style.top='36px';
+}
+joy.onpointerup=reset;
+joy.onpointercancel=reset;
+
+const keys={};
+onkeydown=e=>keys[e.key.toLowerCase()]=true;
+onkeyup=e=>keys[e.key.toLowerCase()]=false;
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ if(started){
+  let forward=-joyY+(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0);
+  let side=joyX+(keys.d||keys.arrowright?1:0)+(keys.a||keys.arrowleft?-1:0);
+  if(Math.abs(forward)+Math.abs(side)>.05){
+   const angle=Math.atan2(side,-forward);
+   horse.rotation.y=angle;
+   horse.position.x+=Math.sin(angle)*dt*speed;
+   horse.position.z+=Math.cos(angle)*dt*speed;
+   horse.position.x=THREE.MathUtils.clamp(horse.position.x,-48,48);
+   horse.position.z=THREE.MathUtils.clamp(horse.position.z,-48,48);
+  }
+  camera.position.lerp(new THREE.Vector3(
+   horse.position.x-Math.sin(horse.rotation.y)*10,
+   horse.position.y+7,
+   horse.position.z-Math.cos(horse.rotation.y)*10
+  ),.08);
+  camera.lookAt(horse.position.x,1,horse.position.z);
+ }
+ renderer.render(scene,camera);
+}
+animate();
+
+onresize=()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+};
+})();
+</script>
+</body>
+</html>

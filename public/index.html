@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>سواران بلوچ | Baloch Riders</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#101820;color:white;font-family:Tahoma,Arial}
+#game{position:fixed;inset:0}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{
+ position:absolute;top:12px;left:12px;right:12px;
+ display:flex;justify-content:space-between;gap:8px
+}
+.panel{background:#101820dd;border:1px solid #ffffff35;border-radius:12px;padding:10px;font-size:12px}
+#health{width:130px;height:9px;background:#444;border-radius:9px;margin-top:8px;overflow:hidden}
+#hp{height:100%;width:100%;background:#29cf75}
+#players{position:absolute;top:75px;left:12px}
+#controls{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:15px}
+.joystick{width:125px;height:125px;border:2px solid #ffffff77;background:#11182799;border-radius:50%;pointer-events:auto;position:relative;touch-action:none}
+#stick{position:absolute;width:48px;height:48px;border-radius:50%;background:#e5c66d;left:37px;top:37px}
+.buttons{display:grid;grid-template-columns:65px 65px;gap:10px;pointer-events:auto}
+button{border:1px solid #ffffff66;border-radius:50%;width:65px;height:65px;background:#b58a3e;color:white;font-size:13px;font-weight:bold;touch-action:none}
+button:active{background:#e0bd64}
+#message{position:absolute;top:45%;width:100%;text-align:center;font-size:20px;text-shadow:0 2px 5px black}
+#start{position:absolute;inset:0;background:#07111beF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;pointer-events:auto;text-align:center}
+#start button{border-radius:12px;width:190px;height:55px;font-size:17px}
+h1{color:#e5c66d;font-size:32px}
+small{color:#ddd;line-height:2}
+</style>
+</head>
+<body>
+
+<div id="game"></div>
+
+<div id="hud">
+ <div class="top">
+  <div class="panel">
+   <b>🐎 سواران بلوچ</b>
+   <div id="health"><div id="hp"></div></div>
+   <span id="hptext">سلامتی: 100</span>
+  </div>
+  <div class="panel">
+   امتیاز: <b id="score">0</b>
+   <br>بازیکنان: <b id="count">0</b>
+  </div>
+ </div>
+
+ <div id="players" class="panel">وضعیت اتصال: <span id="connection">در حال اتصال...</span></div>
+ <div id="message"></div>
+
+ <div id="controls">
+  <div class="joystick" id="joy"><div id="stick"></div></div>
+  <div class="buttons">
+   <button id="attack">⚔️<br>حمله</button>
+   <button id="block">🛡️<br>دفاع</button>
+  </div>
+ </div>
+</div>
+
+<div id="start">
+ <h1>🐎 سواران بلوچ</h1>
+ <h2>نبرد سواران</h2>
+ <small>به دنیای جنگجویان بلوچستان خوش آمدید<br>با دیگر بازیکنان آنلاین بازی کن</small>
+ <button id="play">شروع بازی</button>
+ <small>سازنده: امیر دیانت فر</small>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9cc4d5);
+scene.fog = new THREE.Fog(0x9cc4d5,35,110);
+
+const camera = new THREE.PerspectiveCamera(
+ 65,window.innerWidth/window.innerHeight,0.1,300
+);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.getElementById("game").appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x777744,2));
+
+const sun = new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(20,35,15);
+sun.castShadow=true;
+scene.add(sun);
+
+const ground = new THREE.Mesh(
+ new THREE.PlaneGeometry(120,120),
+ new THREE.MeshStandardMaterial({color:0x9a895e})
+);
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+scene.add(ground);
+
+const grid = new THREE.GridHelper(120,60,0x8a805b,0x8a805b);
+grid.position.y=0.02;
+scene.add(grid);
+
+function box(parent,w,h,d,color,x,y,z){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color})
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
+}
+
+function sphere(parent,r,color,x,y,z){
+ const m=new THREE.Mesh(
+  new THREE.SphereGeometry(r,16,12),
+  new THREE.MeshStandardMaterial({color})
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
+}
+
+// ساخت اسب و سوار سه بعدی
+function createHorse(color){
+ const group=new THREE.Group();
+ const brown=new THREE.MeshStandardMaterial({color});
+ const dark=new THREE.MeshStandardMaterial({color:0x29201a});
+ const cloth=new THREE.MeshStandardMaterial({color:0x8e3426});
+
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(0.8,0.85,1.65),brown
+ );
+ body.position.y=1.25;
+ body.castShadow=true;
+ group.add(body);
+
+ const neck=new THREE.Mesh(
+  new THREE.BoxGeometry(0.48,1.05,0.48),brown
+ );
+ neck.position.set(0,1.85,-0.65);
+ neck.rotation.x=-0.3;
+ group.add(neck);
+
+ const head=new THREE.Mesh(
+  new THREE.BoxGeometry(0.48,0.55,0.65),brown
+ );
+ head.position.set(0,2.3,-0.95);
+ group.add(head);
+
+ const mane=new THREE.Mesh(
+  new THREE.BoxGeometry(0.16,0.8,0.65),dark
+ );
+ mane.position.set(0,2,-0.65);
+ group.add(mane);
+
+ for(const x of [-0.28,0.28]){
+  for(const z of [-0.55,0.55]){
+   const leg=new THREE.Mesh(
+    new THREE.BoxGeometry(0.2,0.9,0.2),dark
+   );
+   leg.position.set(x,0.55,z);
+   group.add(leg);
+  }
+ }
+
+ const tail=sphere(group,0.18,0x241b17,0,1.5,0.95);
+ tail.scale.set(0.5,0.5,2);
+
+ // سوار
+ const rider=box(group,0.5,0.75,0.35,0x242b35,0,2.15,0.05);
+ sphere(group,0.24,0xc58b60,0,2.72,0.02);
+ const turban=sphere(group,0.27,0xf0e3c4,0,2.92,0.02);
+ turban.scale.set(1,0.55,1);
+
+ // شمشیر
+ const sword=box(group,0.09,1.1,0.09,0xd8dce2,0.65,2.45,-0.15);
+ sword.rotation.z=-0.5;
+
+ group.userData.legs=[];
+ group.userData.body=body;
+ return group;
+}
+
+const socket=io();
+let myId=null;
+let myHorse=null;
+let started=false;
+let score=0;
+const players={};
+
+function addPlayer(p){
+ if(players[p.id]){
+  updatePlayer(p);
+  return;
+ }
+ const horse=createHorse(p.color||0x805032);
+ horse.position.set(p.x,0,p.z);
+ horse.rotation.y=p.rot||0;
+ scene.add(horse);
+ players[p.id]={horse,data:p};
+}
+
+function updatePlayer(p){
+ if(!players[p.id]){
+  addPlayer(p);
+  return;
+ }
+ const obj=players[p.id];
+ obj.data=p;
+ obj.horse.userData.targetX=p.x;
+ obj.horse.userData.targetZ=p.z;
+ obj.horse.rotation.y=p.rot||0;
+ obj.horse.userData.hp=p.hp;
+}
+
+function removePlayer(id){
+ if(!players[id])return;
+ scene.remove(players[id].horse);
+ delete players[id];
+}
+
+socket.on("connect",()=>{
+ document.getElementById("connection").textContent="متصل";
+});
+
+socket.on("disconnect",()=>{
+ document.getElementById("connection").textContent="قطع اتصال";
+});
+
+socket.on("welcome",data=>{
+ myId=data.id;
+ data.players.forEach(addPlayer);
+ myHorse=players[myId]?.horse;
+});
+
+socket.on("playerJoined",addPlayer);
+socket.on("playerMoved",updatePlayer);
+socket.on("playerUpdated",p=>{
+ updatePlayer(p);
+ if(p.id===myId){
+  document.getElementById("hp").style.width=p.hp+"%";
+  document.getElementById("hptext").textContent="سلامتی: "+p.hp;
+  document.getElementById("score").textContent=p.score;
+  if(p.hp===0)document.getElementById("message").textContent="شکست خوردی! برای بازگشت دکمه شروع را بزن";
+ }
+});
+socket.on("playerLeft",removePlayer);
+
+socket.on("combatResult",data=>{
+ if(data.attacker===myId || data.target===myId){
+  document.getElementById("message").textContent=
+   "⚔️ ضربه وارد شد! آسیب: "+data.damage;
+  setTimeout(()=>document.getElementById("message").textContent="",1300);
+ }
+});
+
+socket.on("attackResult",data=>{
+ if(data.hit){
+  score=data.score;
+ }
+});
+
+document.getElementById("play").onclick=()=>{
+ started=true;
+ document.getElementById("start").style.display="none";
+};
+
+function attack(){
+ if(started)socket.emit("attack");
+}
+
+function block(v){
+ if(started)socket.emit("block",v);
+}
+
+document.getElementById("attack").addEventListener("pointerdown",e=>{
+ e.preventDefault();attack();
+});
+document.getElementById("block").addEventListener("pointerdown",e=>{
+ e.preventDefault();block(true);
+});
+document.getElementById("block").addEventListener("pointerup",()=>block(false));
+document.getElementById("block").addEventListener("pointercancel",()=>block(false));
+
+let joyX=0,joyY=0;
+const joy=document.getElementById("joy");
+const stick=document.getElementById("stick");
+let activeTouch=null;
+
+joy.addEventListener("pointerdown",e=>{
+ activeTouch=e.pointerId;
+ joy.setPointerCapture(e.pointerId);
+ moveJoy(e);
+});
+
+joy.addEventListener("pointermove",e=>{
+ if(e.pointerId===activeTouch)moveJoy(e);
+});
+
+function moveJoy(e){
+ const r=joy.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+ const length=Math.hypot(x,y);
+ if(length>40){x=x/length*40;y=y/length*40;}
+ joyX=x/40;
+ joyY=y/40;
+ stick.style.left=(37+x)+"px";
+ stick.style.top=(37+y)+"px";
+}
+
+function resetJoy(){
+ activeTouch=null;
+ joyX=0;joyY=0;
+ stick.style.left="37px";
+ stick.style.top="37px";
+}
+
+joy.addEventListener("pointerup",resetJoy);
+joy.addEventListener("pointercancel",resetJoy);
+
+const keys={};
+window.addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
+window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+let lastSend=0;
+
+function animate(time){
+ requestAnimationFrame(animate);
+
+ document.getElementById("count").textContent=Object.keys(players).length;
+
+ if(started && myHorse && players[myId]){
+  const forward=(keys["w"]||keys["arrowup"]?-1:0)+(keys["s"]||keys["arrowdown"]?1:0)-joyY;
+  const side=(keys["d"]||keys["arrowright"]?1:0)+(keys["a"]||keys["arrowleft"]?-1:0)+joyX;
+
+  if(Math.abs(forward)+Math.abs(side)>0.05){
+   const angle=Math.atan2(side,-forward);
+   const direction=angle+myHorse.rotation.y;
+   myHorse.position.x+=Math.sin(direction)*0.095;
+   myHorse.position.z+=Math.cos(direction)*0.095;
+   myHorse.rotation.y=direction;
+  }
+
+  const now=performance.now();
+  if(now-lastSend>60){
+   socket.emit("move",{
+    x:myHorse.position.x,
+    z:myHorse.position.z,
+    rot:myHorse.rotation.y
+   });
+   lastSend=now;
+  }
+ }
+
+ for(const id in players){
+  const obj=players[id];
+  const h=obj.horse;
+  if(id!==myId && h.userData.targetX!==undefined){
+   h.position.x+=(h.userData.targetX-h.position.x)*0.2;
+   h.position.z+=(h.userData.targetZ-h.position.z)*0.2;
+  }
+ }
+
+ if(myHorse){
+  const target=new THREE.Vector3(
+   myHorse.position.x,
+   7,
+   myHorse.position.z+11
+  );
+  camera.position.lerp(target,0.08);
+  camera.lookAt(myHorse.position.x,1.5,myHorse.position.z);
+ }else{
+  camera.position.set(0,9,13);
+  camera.lookAt(0,0,0);
+ }
+
+ renderer.render(scene,camera);
+}
+
+animate(0);
+
+window.addEventListener("resize",()=>{
+ camera.aspect=window.innerWidth/window.innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+</body>
+</html>

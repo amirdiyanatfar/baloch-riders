@@ -3,507 +3,534 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no">
-<title>سواران بلوچ | Baloch Riders</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>منچ آنلاین | MIM LUDO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#9bb9a2;color:white;font-family:Tahoma}
-canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
-.top{
- position:absolute;top:12px;left:12px;right:12px;
- display:flex;justify-content:space-between;gap:8px
+body{margin:0;background:#101827;color:#fff;font-family:Tahoma,Arial}
+button,input{font-family:inherit}
+header{height:65px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:#172337;border-bottom:1px solid #293c55}
+.logo{font-size:20px;font-weight:bold;color:#f5c45c}
+.logo span{color:white}
+.status{font-size:11px;color:#8ce2b3}
+main{max-width:1100px;margin:auto;padding:14px}
+.screen{display:none}
+.screen.active{display:block}
+.card{background:#1b2a40;border:1px solid #30445e;border-radius:17px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 14px}
+input{width:100%;padding:13px;border:1px solid #425675;border-radius:10px;background:#101b2c;color:white;margin:6px 0}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer}
+.primary{background:#f2bd50;color:#192131}
+.secondary{background:#30445e;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.muted{color:#9eafc5;font-size:12px;line-height:2}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:14px}
+.board-wrap{background:#172337;border:1px solid #344964;border-radius:18px;padding:10px}
+#board{width:100%;max-width:560px;aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#dce4e9;border:4px solid #e8edf0;border-radius:8px;overflow:hidden}
+.cell{position:relative;border:1px solid #d5dce1;background:#f8fafb}
+.red{background:#e95151!important}
+.green{background:#27ae75!important}
+.yellow{background:#f3c74e!important}
+.blue{background:#4389e7!important}
+.home{border:3px solid white;display:flex;align-items:center;justify-content:center}
+.home-inner{width:75%;height:75%;border-radius:14px;background:#ffffffb9;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.dot{border-radius:50%;background:#fff;box-shadow:inset 0 1px 5px #0004}
+.center{background:conic-gradient(#e95151 0 25%,#27ae75 0 50%,#f3c74e 0 75%,#4389e7 0);border:2px solid white}
+.piece{position:absolute;width:72%;height:72%;left:14%;top:14%;border-radius:50%;border:2px solid white;box-shadow:0 2px 5px #0008;z-index:3;cursor:pointer}
+.piece:after{content:"";position:absolute;inset:25%;border-radius:50%;background:#ffffff80}
+.redPiece{background:#d92f39}
+.greenPiece{background:#138a5c}
+.yellowPiece{background:#dba91e}
+.bluePiece{background:#2168c4}
+#dice{width:65px;height:65px;border-radius:15px;background:#fff;color:#182235;font-size:35px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0005}
+.dice-row{display:flex;align-items:center;gap:14px;margin:10px 0}
+#roll{flex:1}
+.player{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px;background:#263750;margin:7px 0;font-size:12px}
+.dot-color{width:13px;height:13px;border-radius:50%}
+.player.active{outline:2px solid #f4c35d}
+#chatMessages{height:240px;overflow:auto;background:#111d2e;border-radius:12px;padding:10px;font-size:12px}
+.msg{margin:8px 0;line-height:1.8;overflow-wrap:anywhere}
+.msg b{color:#f3c45c}
+.system{color:#8fcca9}
+.chat-send{display:flex;gap:6px;margin-top:8px}
+.chat-send input{margin:0}
+.chat-send button{background:#f2bd50}
+#roomCode{font-size:19px;color:#f3c45c;letter-spacing:2px}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ main{padding:9px}
+ #chatMessages{height:170px}
+ header{height:57px}
 }
-.panel{
- background:#101e1cdd;border:1px solid #d5b778;
- padding:12px;border-radius:13px;
- box-shadow:0 5px 15px #0005;font-size:12px
-}
-h2{font-size:17px;margin:0;color:#e9c987}
-#mission{position:absolute;top:85px;right:12px;max-width:250px;line-height:2}
-#controls{position:absolute;bottom:20px;left:15px;right:15px;
- display:flex;justify-content:space-between;align-items:end}
-#stick{width:125px;height:125px;border-radius:50%;
- background:#ffffff35;border:2px solid #ffffff88;pointer-events:auto;
- position:relative;touch-action:none}
-#knob{position:absolute;width:48px;height:48px;left:36px;top:36px;
- border-radius:50%;background:#d6b779;border:2px solid white}
-.actions{display:flex;gap:10px;pointer-events:auto}
-button{
- width:65px;height:65px;border-radius:50%;border:2px solid #e8c987;
- background:#18352b;color:white;font-weight:bold;touch-action:manipulation
-}
-#start{
- position:fixed;inset:0;z-index:5;display:grid;place-items:center;
- background:linear-gradient(#10221a88,#07100ef5),
- url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400') center/cover
-}
-.card{
- width:90%;max-width:500px;background:#10251eea;
- border:1px solid #c9a968;border-radius:22px;padding:25px;text-align:center
-}
-.card h1{font-size:38px;color:#edce91}
-.card p{line-height:2;color:#ddd}
-#play{width:auto;height:auto;border-radius:12px;padding:15px 35px;background:#b58a4d;color:#171c16}
-#toast{position:absolute;top:40%;left:50%;transform:translateX(-50%);
- background:#172a20;padding:12px 20px;border-radius:20px;opacity:0}
 </style>
 </head>
 <body>
 
-<div id="start">
+<header>
+ <div class="logo">🎲 <span>MIM</span> LUDO</div>
+ <div class="status" id="connection">● حالت محلی</div>
+</header>
+
+<main>
+<section id="home" class="screen active">
+ <div class="card" style="text-align:center;padding:30px 18px">
+  <div style="font-size:65px">🎲</div>
+  <h1 style="color:#f5c45c">بازی منچ آنلاین</h1>
+  <p class="muted">با دوستانت بازی کن، تاس بریز و قهرمان منچ شو!</p>
+ </div>
  <div class="card">
-  <h1>سواران بلوچ</h1>
-  <h2>حماسه دشت بلوچستان</h2>
-  <p>
-   سوار اسب شو، در روستاهای تاریخی بگرد،
-   با دشمنان مبارزه کن و از مردم بلوچستان دفاع کن.
-  </p>
-  <button id="play">شروع بازی</button>
- </div>
-</div>
-
-<div id="hud">
- <div class="top">
-  <div class="panel">
-   <h2>⚔ سواران بلوچ</h2>
-   <div>شهرستان و دشت بلوچستان</div>
-  </div>
-  <div class="panel">
-   جان: <b id="hp">100</b>
-   <br>امتیاز: <b id="score">0</b>
-   <br>سرعت: <b id="speed">0</b>
-  </div>
- </div>
-
- <div class="panel" id="mission">
-  مأموریت: به روستا برو و دشمنان را شکست بده.
- </div>
-
- <div id="toast"></div>
-
- <div id="controls">
-  <div id="stick"><div id="knob"></div></div>
+  <h2>👤 نام بازیکن</h2>
+  <input id="playerName" maxlength="18" placeholder="نام خودت را وارد کن">
+  <h2 style="margin-top:20px">🎮 شروع بازی</h2>
   <div class="actions">
-   <button id="jump">پرش</button>
-   <button id="attack">شمشیر</button>
+   <button class="primary" onclick="startLocal()">بازی محلی</button>
+   <button class="secondary" onclick="showOnline()">بازی آنلاین</button>
+  </div>
+  <p class="muted">در حالت محلی می‌توانی روی یک دستگاه نوبتی بازی کنی. برای بازی آنلاین باید ارتباط شبکه برقرار شود.</p>
+ </div>
+</section>
+
+<section id="online" class="screen">
+ <div class="card">
+  <h2>🌐 اتاق آنلاین</h2>
+  <p class="muted">برای ساخت اتاق، شناسه اتصال خودت را ایجاد کن و برای دوستت بفرست.</p>
+  <button class="primary" onclick="hostOnline()">ساخت اتاق جدید</button>
+  <div id="hostInfo" style="display:none;margin-top:15px">
+   <p>شناسه اتاق:</p>
+   <div id="roomCode"></div>
+   <button class="secondary" onclick="copyRoom()">کپی شناسه</button>
   </div>
  </div>
-</div>
+ <div class="card">
+  <h2>🚪 ورود به اتاق دوست</h2>
+  <input id="joinCode" placeholder="شناسه اتاق دوست">
+  <button class="primary" onclick="joinOnline()">ورود به اتاق</button>
+ </div>
+ <button class="secondary" onclick="goHome()">بازگشت</button>
+ <p class="muted">اتصال آنلاین به اینترنت و سرویس PeerJS نیاز دارد. اگر سرویس در دسترس نباشد، بازی محلی همچنان قابل استفاده است.</p>
+</section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<section id="game" class="screen">
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+   <div>
+    <b>اتاق منچ</b>
+    <div class="muted" id="turnText">نوبت بازیکن قرمز</div>
+   </div>
+   <button class="secondary" onclick="leaveGame()">خروج</button>
+  </div>
+ </div>
 
+ <div class="layout">
+  <div class="board-wrap">
+   <div id="board"></div>
+   <div class="dice-row">
+    <div id="dice">⚄</div>
+    <button class="primary" id="roll" onclick="rollDice()">🎲 انداختن تاس</button>
+   </div>
+   <p class="muted" id="gameHint">برای شروع تاس بینداز. برای خروج مهره از خانه باید ۶ بیاوری.</p>
+  </div>
+
+  <div>
+   <div class="card">
+    <h2>🏆 بازیکنان</h2>
+    <div id="players"></div>
+   </div>
+   <div class="card">
+    <h2>💬 گفت‌وگوی اتاق</h2>
+    <div id="chatMessages"></div>
+    <div class="chat-send">
+     <input id="chatInput" maxlength="300" placeholder="پیام بنویس...">
+     <button onclick="sendChat()">ارسال</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9bc4d0);
-scene.fog=new THREE.Fog(0xb4bd9b,40,150);
+const colors=["قرمز","سبز","زرد","آبی"];
+const cssColors=["red","green","yellow","blue"];
+const pieceColors=["redPiece","greenPiece","yellowPiece","bluePiece"];
 
-const camera=new THREE.PerspectiveCamera(
- 65,innerWidth/innerHeight,.1,300
-);
+// مسیر دور صفحه
+const path=[
+ [6,1],[6,2],[6,3],[6,4],[6,5],
+ [5,6],[4,6],[3,6],[2,6],[1,6],
+ [0,6],[0,7],[0,8],
+ [1,8],[2,8],[3,8],[4,8],[5,8],
+ [6,9],[6,10],[6,11],[6,12],[6,13],
+ [6,14],[7,14],[8,14],
+ [8,13],[8,12],[8,11],[8,10],[8,9],
+ [9,8],[10,8],[11,8],[12,8],[13,8],
+ [14,8],[14,7],[14,6],
+ [13,6],[12,6],[11,6],[10,6],[9,6],
+ [8,5],[8,4],[8,3],[8,2],[8,1],
+ [8,0],[7,0],[6,0]
+];
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-document.body.appendChild(renderer.domElement);
+const starts=[0,13,26,39];
+let boardState,turn,dice,rolled,players,me,mode;
+let peer=null,connections=[],hostConnection=null,isHost=false;
+let roomId="",gameStarted=false;
+let playerName="بازیکن";
+let lastAction=0;
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x645039,2));
-
-const sun=new THREE.DirectionalLight(0xffe2b2,2);
-sun.position.set(-30,50,25);
-sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
-scene.add(sun);
-
-function material(color){
- return new THREE.MeshStandardMaterial({color,roughness:1});
+function show(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
 }
-
-const colors={
- sand:material(0xc5a16b),
- road:material(0xa98251),
- wall:material(0xc4a47b),
- wood:material(0x563a25),
- green:material(0x355d37),
- horse:material(0x593321),
- black:material(0x211711),
- cloth:material(0x25465b),
- red:material(0x963c2b),
- skin:material(0x966448),
- gold:material(0xd0a85e),
- stone:material(0x77705e)
-};
-
-function box(w,h,d,m,x,y,z,parent=scene){
- const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
- o.position.set(x,y,z);
- o.castShadow=true;
- o.receiveShadow=true;
- parent.add(o);
- return o;
+function goHome(){show("home")}
+function showOnline(){show("online")}
+function nameValue(){
+ return document.getElementById("playerName").value.trim().slice(0,18)||"بازیکن";
 }
-
-function sphere(r,m,x,y,z,parent=scene){
- const o=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),m);
- o.position.set(x,y,z);
- o.castShadow=true;
- parent.add(o);
- return o;
+function makeState(){
+ return {
+  pieces:Array.from({length:4},()=>[-1,-1,-1,-1]),
+  turn:0,dice:0,rolled:false,
+  scores:[0,0,0,0]
+ };
 }
-
-function cylinder(a,b,h,m,x,y,z,parent=scene){
- const o=new THREE.Mesh(
-  new THREE.CylinderGeometry(a,b,h,10),m
- );
- o.position.set(x,y,z);
- o.castShadow=true;
- parent.add(o);
- return o;
+function startLocal(){
+ playerName=nameValue();
+ mode="local";isHost=true;me=0;
+ players=[
+  {name:playerName,color:0},
+  {name:"بازیکن سبز",color:1},
+  {name:"بازیکن زرد",color:2},
+  {name:"بازیکن آبی",color:3}
+ ];
+ boardState=makeState();
+ turn=0;dice=0;rolled=false;
+ connections=[];
+ startGame();
 }
-
-// زمین بازی
-const ground=new THREE.Mesh(
- new THREE.PlaneGeometry(250,250),
- colors.sand
-);
-ground.rotation.x=-Math.PI/2;
-ground.receiveShadow=true;
-scene.add(ground);
-
-// مسیر خاکی روستا
-box(12,.03,160,colors.road,0,.02,0);
-
-// ساخت خانه های بلوچی
-function house(x,z){
- const g=new THREE.Group();
- scene.add(g);
- g.position.set(x,0,z);
-
- box(5,2.7,4,colors.wall,0,1.35,0,g);
-
- const roof=new THREE.Mesh(
-  new THREE.ConeGeometry(3.5,1.5,4),colors.wood
- );
- roof.position.y=3.35;
- roof.rotation.y=Math.PI/4;
- g.add(roof);
-
- box(1,1.7,.1,colors.wood,0,.85,2,g);
-
- box(.8,.9,.12,colors.black,-1,1.6,2,g);
- box(.8,.9,.12,colors.black,1,1.6,2,g);
-
- return g;
+function startGame(){
+ gameStarted=true;
+ show("game");
+ renderPlayers();
+ renderBoard();
+ updateTurn();
+ addSystem("بازی شروع شد. موفق باشید!");
 }
-
-[
- [-13,-12],[-8,-24],[10,-15],
- [16,3],[-15,8],[12,20]
-].forEach(p=>house(...p));
-
-// نخلستان
-function palm(x,z){
- const g=new THREE.Group();
- scene.add(g);
- g.position.set(x,0,z);
-
- cylinder(.15,.24,4,colors.wood,0,2,0,g);
-
- for(let i=0;i<8;i++){
-  const a=i*Math.PI/4;
-  const leaf=box(.2,.08,3,colors.green,
-   Math.sin(a),3.7,Math.cos(a),g);
-  leaf.rotation.y=-a;
-  leaf.rotation.x=.15;
- }
-}
-
-for(let i=0;i<35;i++){
- const x=(Math.random()-.5)*100;
- const z=(Math.random()-.5)*100;
- if(Math.abs(x)<20&&Math.abs(z)<25)continue;
- palm(x,z);
-}
-
-// مردم روستا
-function villager(x,z){
- const g=new THREE.Group();
- scene.add(g);
- g.position.set(x,0,z);
- cylinder(.25,.32,.9,colors.cloth,0,1,0,g);
- sphere(.2,colors.skin,0,1.6,0,g);
- cylinder(.23,.23,.15,colors.white||colors.wall,0,1.8,0,g);
- box(.1,.65,.1,colors.skin,.3,1,0,g);
- return g;
-}
-
-for(let i=0;i<14;i++){
- villager((Math.random()-.5)*35,(Math.random()-.5)*35);
-}
-
-// اسب و سوار
-const player=new THREE.Group();
-scene.add(player);
-
-const horse=new THREE.Group();
-player.add(horse);
-
-// بدن اسب
-const body=sphere(.55,colors.horse,0,1.15,0,horse);
-body.scale.set(1.3,.7,.7);
-
-// گردن
-const neck=cylinder(.23,.36,.95,colors.horse,.48,1.65,0,horse);
-neck.rotation.z=-.5;
-
-// سر
-const head=sphere(.27,colors.horse,.85,2.05,0,horse);
-head.scale.set(.55,1,.65);
-
-// یال
-box(.15,.85,.55,colors.black,.38,2.05,0,horse);
-
-// گوش ها
-for(let z of [-.14,.14]){
- const ear=box(.09,.35,.1,colors.black,.92,2.36,z,horse);
- ear.rotation.z=-.25;
-}
-
-// دم
-const tail=cylinder(.04,.12,.9,colors.black,-.9,1,0,horse);
-tail.rotation.z=-.5;
-
-// پاهای اسب
-const legs=[];
-for(let x of [-.4,.4]){
- for(let z of [-.25,.25]){
-  const leg=cylinder(.08,.1,.8,colors.horse,x,.55,z,horse);
-  legs.push(leg);
-  cylinder(.1,.1,.16,colors.black,x,.14,z,horse);
- }
-}
-
-// زین
-box(.7,.18,.7,colors.red,-.05,1.62,0,horse);
-
-// شخصیت سوارکار
-cylinder(.24,.3,.75,colors.cloth,0,2.2,0,horse);
-sphere(.2,colors.skin,0,2.75,0,horse);
-
-// دستار بلوچی
-cylinder(.25,.25,.18,colors.wall,0,2.94,0,horse);
-
-// شمشیر
-const sword=box(.07,.9,.07,colors.gold,.5,2.15,.3,horse);
-sword.rotation.z=-.5;
-
-// دشمنان
-const enemies=[];
-
-function enemy(x,z){
- const g=new THREE.Group();
- scene.add(g);
- g.position.set(x,0,z);
-
- cylinder(.25,.3,.85,colors.red,0,1,0,g);
- sphere(.2,colors.skin,0,1.58,0,g);
- cylinder(.23,.23,.15,colors.black,0,1.78,0,g);
-
- const spear=box(.07,1.7,.07,colors.wood,.35,1.2,0,g);
-
- enemies.push({g,alive:true});
-}
-
-enemy(10,-32);
-enemy(-18,-35);
-enemy(22,25);
-enemy(-25,20);
-
-let speed=0;
-let direction=0;
-let jumpY=0;
-let jumpVelocity=0;
-let score=0;
-let hp=100;
-let started=false;
-let attackTime=0;
-
-const input={x:0,y:0};
-const keys={};
-
-function toast(message){
- const t=document.getElementById('toast');
- t.textContent=message;
- t.style.opacity=1;
- setTimeout(()=>t.style.opacity=0,1700);
-}
-
-function attack(){
- if(!started)return;
-
- attackTime=.4;
- sword.rotation.x=-1;
-
- let hit=false;
-
- enemies.forEach(e=>{
-  if(e.alive&&e.g.position.distanceTo(player.position)<5){
-   e.alive=false;
-   scene.remove(e.g);
-   score+=100;
-   document.getElementById('score').textContent=score;
-   hit=true;
-  }
+function renderPlayers(){
+ const el=document.getElementById("players");
+ el.innerHTML="";
+ players.forEach((p,i)=>{
+  const div=document.createElement("div");
+  div.className="player"+(i===turn?" active":"");
+  const dot=document.createElement("span");
+  dot.className="dot-color "+cssColors[p.color];
+  const name=document.createElement("span");
+  name.textContent=p.name;
+  div.append(dot,name);
+  el.append(div);
  });
-
- toast(hit?'دشمن شکست خورد! +۱۰۰':'شمشیر آماده شد');
 }
-
-function jump(){
- if(jumpY===0){
-  jumpVelocity=7;
-  toast('پرش اسب!');
+function renderBoard(){
+ const b=document.getElementById("board");
+ b.innerHTML="";
+ const cells={};
+ function cell(r,c,cls=""){
+  const d=document.createElement("div");
+  d.className="cell "+cls;
+  d.style.gridRow=r+1;
+  d.style.gridColumn=c+1;
+  b.append(d);return d;
  }
-}
+ // خانه‌های شروع
+ const zones=[
+  {r:0,c:0,color:"red"},
+  {r:0,c:9,color:"green"},
+  {r:9,c:9,color:"yellow"},
+  {r:9,c:0,color:"blue"}
+ ];
+ zones.forEach(z=>{
+  const d=cell(z.r,z.c,"home "+z.color);
+  const inner=document.createElement("div");
+  inner.className="home-inner";
+  for(let i=0;i<4;i++){
+   const dot=document.createElement("div");
+   dot.className="dot";
+   inner.append(dot);
+  }
+  d.append(inner);
+ });
+ // مسیر
+ path.forEach((p,i)=>{
+  const d=cell(p[0],p[1],"");
+  d.style.background="#f7f8f8";
+  if(i===0||i===13||i===26||i===39){
+   d.style.background=["#e95151","#27ae75","#f3c74e","#4389e7"][Math.floor(i/13)];
+  }
+  cells[i]=d;
+ });
+ // مرکز
+ const center=cell(6,6,"center");
+ center.style.gridRow="7 / 10";
+ center.style.gridColumn="7 / 10";
+ center.style.display="flex";
+ center.style.alignItems="center";
+ center.style.justifyContent="center";
+ center.innerHTML="<span style='font-size:clamp(10px,3vw,23px);font-weight:bold;color:white;text-shadow:0 2px 4px #333'>منچ</span>";
 
-document.getElementById('attack').onclick=attack;
-document.getElementById('jump').onclick=jump;
-
-document.getElementById('play').onclick=()=>{
- started=true;
- document.getElementById('start').style.display='none';
- toast('به بلوچستان خوش آمدی سوار!');
-};
-
-window.addEventListener('keydown',e=>{
- keys[e.code]=true;
- if(e.code==='Space')jump();
- if(e.code==='KeyJ')attack();
-});
-
-window.addEventListener('keyup',e=>keys[e.code]=false);
-
-// جوی استیک موبایل
-const stick=document.getElementById('stick');
-const knob=document.getElementById('knob');
-let dragging=false;
-
-function moveStick(e){
- const r=stick.getBoundingClientRect();
- let dx=e.clientX-r.left-r.width/2;
- let dy=e.clientY-r.top-r.height/2;
- const length=Math.hypot(dx,dy);
- const max=40;
- if(length>max){
-  dx=dx/length*max;
-  dy=dy/length*max;
- }
- input.x=dx/max;
- input.y=dy/max;
- knob.style.transform=`translate(${dx}px,${dy}px)`;
-}
-
-stick.addEventListener('pointerdown',e=>{
- dragging=true;
- stick.setPointerCapture(e.pointerId);
- moveStick(e);
-});
-stick.addEventListener('pointermove',e=>{
- if(dragging)moveStick(e);
-});
-function reset(){
- dragging=false;
- input.x=0;
- input.y=0;
- knob.style.transform='translate(0,0)';
-}
-stick.addEventListener('pointerup',reset);
-stick.addEventListener('pointercancel',reset);
-
-// دوربین
-const clock=new THREE.Clock();
-const cameraOffset=new THREE.Vector3(0,5,9);
-
-function animate(){
- requestAnimationFrame(animate);
-
- const dt=Math.min(clock.getDelta(),.035);
- const t=clock.elapsedTime;
-
- if(started){
-  let forward=-input.y;
-  let side=input.x;
-
-  if(keys.KeyW||keys.ArrowUp)forward=1;
-  if(keys.KeyS||keys.ArrowDown)forward=-1;
-  if(keys.KeyA||keys.ArrowLeft)side=-1;
-  if(keys.KeyD||keys.ArrowRight)side=1;
-
-  speed+=(forward*9-speed*2.8)*dt;
-  speed=THREE.MathUtils.clamp(speed,-3,9);
-
-  direction+=(side*2.3-direction*4)*dt;
-  player.rotation.y+=direction*dt;
-
-  player.position.x+=Math.sin(player.rotation.y)*speed*dt;
-  player.position.z+=Math.cos(player.rotation.y)*speed*dt;
-
-  player.position.x=THREE.MathUtils.clamp(player.position.x,-110,110);
-  player.position.z=THREE.MathUtils.clamp(player.position.z,-110,110);
-
-  jumpVelocity-=17*dt;
-  jumpY=Math.max(0,jumpY+jumpVelocity*dt);
-  if(jumpY===0)jumpVelocity=0;
-  player.position.y=jumpY;
-
-  legs.forEach((leg,i)=>{
-   leg.rotation.x=Math.sin(t*speed*2+i*Math.PI)*.35;
+ // مسیرهای پایانی رنگی
+ const lanes=[
+  [[7,1],[7,2],[7,3],[7,4],[7,5]],
+  [[1,7],[2,7],[3,7],[4,7],[5,7]],
+  [[7,13],[7,12],[7,11],[7,10],[7,9]],
+  [[13,7],[12,7],[11,7],[10,7],[9,7]]
+ ];
+ lanes.forEach((lane,i)=>{
+  lane.forEach(([r,c])=>{
+   const d=cell(r,c,cssColors[i]);
+   d.style.opacity=".85";
   });
-
-  if(attackTime>0){
-   attackTime-=dt;
-   sword.rotation.x=-1;
-  }else{
-   sword.rotation.x=0;
-  }
-
-  document.getElementById('speed').textContent=Math.round(Math.abs(speed)*10);
-
-  if(player.position.length()>35){
-   document.getElementById('mission').textContent=
-   'ماموریت: دشت را کاوش کن و دشمنان را پیدا کن.';
-  }else{
-   document.getElementById('mission').textContent=
-   'ماموریت: از روستای بلوچستان دفاع کن.';
+ });
+ // مهره‌ها
+ for(let color=0;color<4;color++){
+  for(let p=0;p<4;p++){
+   const pos=boardState.pieces[color][p];
+   let parent;
+   if(pos<0){
+    const base=zones[color];
+    const offsets=[
+     [[2,2],[2,6],[6,2],[6,6]],
+     [[2,11],[2,15],[6,11],[6,15]],
+     [[11,11],[11,15],[15,11],[15,15]],
+     [[11,2],[11,6],[15,2],[15,6]]
+    ];
+    const [r,c]=offsets[color][p];
+    parent=cell(r-1,c-1,"");
+    parent.style.background="transparent";
+    parent.style.border="0";
+   }else{
+    const index=(starts[color]+Math.min(pos,51))%52;
+    const [r,c]=path[index];
+    parent=cell(r,c,"");
+    parent.style.background="transparent";
+    parent.style.border="0";
+   }
+   const piece=document.createElement("button");
+   piece.className="piece "+pieceColors[color];
+   piece.title=colors[color]+" "+(p+1);
+   piece.style.position="absolute";
+   piece.style.inset="12%";
+   piece.style.width="76%";
+   piece.style.height="76%";
+   piece.onclick=()=>movePiece(color,p);
+   parent.append(piece);
   }
  }
-
- // دوربین سوم شخص
- const offset=cameraOffset.clone()
-  .applyAxisAngle(new THREE.Vector3(0,1,0),player.rotation.y);
-
- const target=player.position.clone().add(offset);
- camera.position.lerp(target,.09);
- camera.lookAt(
-  player.position.x,
-  player.position.y+1.6,
-  player.position.z
- );
-
- renderer.render(scene,camera);
 }
-
-window.addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+function updateTurn(){
+ document.getElementById("turnText").textContent="نوبت: "+colors[turn];
+ document.getElementById("roll").disabled=rolled || (mode==="online"&&turn!==me);
+ document.getElementById("roll").style.opacity=document.getElementById("roll").disabled?".5":"1";
+ renderPlayers();
+}
+function rollDice(){
+ if(rolled)return;
+ if(mode==="online"&&turn!==me)return;
+ const btn=document.getElementById("roll");
+ btn.disabled=true;
+ let count=0;
+ const anim=setInterval(()=>{
+  document.getElementById("dice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][Math.floor(Math.random()*6)];
+  count++;
+  if(count>9){
+   clearInterval(anim);
+   dice=Math.floor(Math.random()*6)+1;
+   document.getElementById("dice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][dice-1];
+   rolled=true;
+   document.getElementById("gameHint").textContent="عدد تاس: "+dice+" | مهره موردنظر را انتخاب کن.";
+   const canMove=boardState.pieces[turn].some(pos=>pos<51?(pos>=0||dice===6):false);
+   if(!canMove){
+    setTimeout(nextTurn,700);
+   }
+   syncState();
+  }
+ },65);
+}
+function movePiece(color,piece){
+ if(!rolled||color!==turn)return;
+ if(mode==="online"&&turn!==me)return;
+ let pos=boardState.pieces[color][piece];
+ if(pos<0){
+  if(dice!==6)return;
+  pos=0;
+ }else{
+  pos+=dice;
+  if(pos>56)return;
+ }
+ boardState.pieces[color][piece]=pos;
+ // برخورد با مهره حریف در مسیر اصلی
+ if(pos<51){
+  const absolute=(starts[color]+pos)%52;
+  for(let c=0;c<4;c++){
+   if(c===color)continue;
+   for(let p=0;p<4;p++){
+    const other=boardState.pieces[c][p];
+    if(other>=0&&other<51&&(starts[c]+other)%52===absolute){
+     boardState.pieces[c][p]=-1;
+     addSystem("یک مهره به خانه برگشت!");
+    }
+   }
+  }
+ }
+ if(pos===56){
+  boardState.scores[color]++;
+  addSystem(colors[color]+" یک مهره را به خانه رساند!");
+ }
+ const six=dice===6;
+ rolled=false;dice=0;
+ if(boardState.pieces[color].every(v=>v===56)){
+  addSystem("🏆 "+colors[color]+" برنده بازی شد!");
+  document.getElementById("gameHint").textContent=colors[color]+" برنده شد!";
+ }else if(!six){
+  nextTurn();
+ }else{
+  addSystem("شش آوردی! دوباره تاس بینداز.");
+ }
+ renderBoard();updateTurn();syncState();
+}
+function nextTurn(){
+ turn=(turn+1)%4;
+ rolled=false;dice=0;
+ document.getElementById("dice").textContent="⚄";
+ document.getElementById("gameHint").textContent="نوبت "+colors[turn];
+ updateTurn();syncState();
+}
+function addSystem(text){
+ const d=document.createElement("div");
+ d.className="msg system";
+ d.textContent="✦ "+text;
+ const box=document.getElementById("chatMessages");
+ box.append(d);box.scrollTop=box.scrollHeight;
+}
+function sendChat(){
+ const input=document.getElementById("chatInput");
+ const text=input.value.trim();
+ if(!text)return;
+ const data={type:"chat",name:playerName,text};
+ if(mode==="online")sendNetwork(data);
+ displayChat(data);
+ input.value="";
+}
+function displayChat(data){
+ const d=document.createElement("div");
+ d.className="msg";
+ const b=document.createElement("b");
+ b.textContent=data.name+": ";
+ d.append(b,document.createTextNode(data.text));
+ const box=document.getElementById("chatMessages");
+ box.append(d);box.scrollTop=box.scrollHeight;
+}
+document.getElementById("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendChat();
 });
-
-animate();
+function leaveGame(){
+ gameStarted=false;
+ if(peer){peer.destroy();peer=null}
+ connections=[];hostConnection=null;
+ show("home");
+ document.getElementById("connection").textContent="● حالت محلی";
+}
+function syncState(){
+ if(mode!=="online"||!isHost)return;
+ const data={type:"state",state:{pieces:boardState.pieces,turn,dice,rolled,scores:boardState.scores},players};
+ connections.forEach(c=>{try{c.send(data)}catch(e){}});
+}
+function sendNetwork(data){
+ if(isHost){
+  connections.forEach(c=>{try{c.send(data)}catch(e){}});
+ }else if(hostConnection){
+  try{hostConnection.send(data)}catch(e){}
+ }
+}
+function hostOnline(){
+ if(!window.Peer){alert("سرویس ارتباط آنلاین بارگذاری نشد.");return}
+ playerName=nameValue();
+ mode="online";isHost=true;me=0;
+ peer=new Peer();
+ peer.on("open",id=>{
+  roomId=id;
+  document.getElementById("roomCode").textContent=id;
+  document.getElementById("hostInfo").style.display="block";
+  document.getElementById("connection").textContent="● منتظر بازیکنان";
+  players=[{name:playerName,color:0}];
+  boardState=makeState();turn=0;rolled=false;dice=0;
+  startGame();
+  addSystem("اتاق ساخته شد. شناسه را برای دوستانت بفرست.");
+ });
+ peer.on("connection",conn=>{
+  if(players.length>=4){conn.close();return}
+  connections.push(conn);
+  conn.on("open",()=>{
+   const slot=players.length;
+   players.push({name:"بازیکن "+(slot+1),color:slot});
+   conn.send({type:"welcome",slot,players,state:{pieces:boardState.pieces,turn,dice,rolled,scores:boardState.scores}});
+   renderPlayers();
+   addSystem("بازیکن جدید وارد اتاق شد.");
+  });
+  conn.on("data",data=>{
+   if(data.type==="chat"){
+    displayChat(data);sendNetwork(data);
+   }
+   if(data.type==="move"&&Number.isInteger(data.color)&&data.color===turn){
+    boardState.pieces=data.state.pieces;
+    turn=data.state.turn;rolled=data.state.rolled;dice=data.state.dice;
+    renderBoard();updateTurn();syncState();
+   }
+   if(data.type==="roll"&&turn===data.color&&!rolled){
+    dice=data.dice;rolled=true;
+    document.getElementById("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
+    updateTurn();syncState();
+   }
+  });
+  conn.on("close",()=>addSystem("ارتباط یک بازیکن قطع شد."));
+ });
+ peer.on("error",e=>alert("خطای اتصال: "+e.type));
+}
+function joinOnline(){
+ if(!window.Peer){alert("سرویس ارتباط آنلاین بارگذاری نشد.");return}
+ const id=document.getElementById("joinCode").value.trim();
+ if(!id){alert("شناسه اتاق را وارد کن.");return}
+ playerName=nameValue();mode="online";isHost=false;
+ peer=new Peer();
+ peer.on("open",()=>{
+  hostConnection=peer.connect(id);
+  hostConnection.on("open",()=>{
+   document.getElementById("connection").textContent="● متصل به اتاق";
+  });
+  hostConnection.on("data",data=>{
+   if(data.type==="welcome"){
+    me=data.slot;players=data.players;
+    boardState={pieces:data.state.pieces,turn:data.state.turn,dice:data.state.dice,rolled:data.state.rolled,scores:data.state.scores};
+    turn=data.state.turn;dice=data.state.dice;rolled=data.state.rolled;
+    startGame();
+    document.getElementById("connection").textContent="● آنلاین";
+   }
+   if(data.type==="state"){
+    players=data.players;
+    boardState=data.state;turn=data.state.turn;
+    dice=data.state.dice;rolled=data.state.rolled;
+    renderBoard();updateTurn();
+   }
+   if(data.type==="chat")displayChat(data);
+  });
+  hostConnection.on("error",()=>alert("اتصال به اتاق برقرار نشد."));
+  hostConnection.on("close",()=>addSystem("ارتباط با میزبان قطع شد."));
+ });
+ peer.on("error",e=>alert("خطای اتصال: "+e.type));
+}
+function copyRoom(){
+ if(roomId)navigator.clipboard?.writeText(roomId).then(()=>alert("شناسه کپی شد")).catch(()=>alert(roomId));
+}
 </script>
 </body>
 </html>

@@ -7,31 +7,15 @@
 <title>MIM LUDO PREMIUM v2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
- --gold:#ffd36b;--gold2:#e5a72f;
- --bg:#0b1424;--panel:#172740;--line:#ffffff18;
- --red:#e95151;--green:#27ae75;--yellow:#f3c74e;--blue:#4389e7;
-}
+:root{--gold:#ffd36b;--gold2:#e5a72f;--bg:#0b1424;--panel:#172740;--line:#ffffff18;
+--red:#e95151;--green:#27ae75;--yellow:#f3c74e;--blue:#4389e7}
 html,body{margin:0;padding:0}
-body{
- background:
-  radial-gradient(ellipse at 50% -10%,#35567f 0%,transparent 55%),
-  radial-gradient(ellipse at 100% 100%,#1e3a5c 0%,transparent 50%),
-  linear-gradient(145deg,#080f1c,#101d32 60%,#080f1a);
- background-attachment:fixed;
- color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden;
-}
+body{background:radial-gradient(ellipse at 50% -10%,#35567f 0%,transparent 55%),radial-gradient(ellipse at 100% 100%,#1e3a5c 0%,transparent 50%),linear-gradient(145deg,#080f1c,#101d32 60%,#080f1a);background-attachment:fixed;color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
 button,input{font-family:inherit}
 button{border:0;cursor:pointer;transition:.2s}
 button:active{transform:scale(.96)}
 button:disabled{opacity:.45;cursor:not-allowed}
-
-/* ---------- HEADER ---------- */
-header{
- height:64px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;
- background:#0b1729e6;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
- position:sticky;top:0;z-index:30;
-}
+header{height:64px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;background:#0b1729e6;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .logo{font-size:20px;font-weight:bold;color:var(--gold);display:flex;align-items:center;gap:6px}
 .logo span{color:#fff}
 .logo .dice-ico{animation:logoSpin 4s ease-in-out infinite;display:inline-block}
@@ -39,121 +23,50 @@ header{
 .status{font-size:11px;color:#8ce2b3;display:flex;align-items:center;gap:5px}
 .status:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ce2b3;animation:blink 2s infinite}
 @keyframes blink{50%{opacity:.3}}
-.coin-pill{
- background:#0b1729;border:1px solid var(--gold);color:var(--gold);
- padding:5px 11px;border-radius:20px;font-size:11px;font-weight:bold;
- display:flex;align-items:center;gap:5px;
-}
-
+.coin-pill{background:#0b1729;border:1px solid var(--gold);color:var(--gold);padding:5px 11px;border-radius:20px;font-size:11px;font-weight:bold;display:flex;align-items:center;gap:5px}
 main{max-width:1180px;margin:auto;padding:15px}
 .screen{display:none}
 .screen.active{display:block;animation:enter .45s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes enter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-
-/* ---------- CARD ---------- */
-.card{
- background:linear-gradient(145deg,#233a59e6,#14243bee);
- border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px;
- box-shadow:0 12px 35px #0003,inset 0 1px #ffffff10;
- position:relative;overflow:hidden;
-}
-.card:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(120deg,transparent 35%,#ffffff07 50%,transparent 65%);
- transform:translateX(-100%);animation:shine 7s infinite;pointer-events:none;
-}
+.card{background:linear-gradient(145deg,#233a59e6,#14243bee);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 12px 35px #0003,inset 0 1px #ffffff10;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#ffffff07 50%,transparent 65%);transform:translateX(-100%);animation:shine 7s infinite;pointer-events:none}
 @keyframes shine{10%,100%{transform:translateX(100%)}}
 h1,h2,p{margin-top:0}
 h2{font-size:16px;margin-bottom:13px;display:flex;align-items:center;gap:7px}
 .muted{color:#a7b8ce;font-size:12px;line-height:2}
-
-/* ---------- FORM ---------- */
-input{
- width:100%;padding:14px;margin:6px 0;background:#0b1729;color:#fff;
- border:1px solid #405875;border-radius:12px;outline:none;font-size:14px;transition:.25s;
-}
+input{width:100%;padding:14px;margin:6px 0;background:#0b1729;color:#fff;border:1px solid #405875;border-radius:12px;outline:none;font-size:14px;transition:.25s}
 input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#0d1a2e}
-
-/* ---------- BUTTONS ---------- */
 .btn{padding:13px 17px;border-radius:12px;font-weight:bold;position:relative;overflow:hidden;font-size:13px}
-.btn:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(120deg,transparent 40%,#ffffff35 50%,transparent 60%);
- transform:translateX(-100%);
-}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,#ffffff35 50%,transparent 60%);transform:translateX(-100%)}
 .btn:hover:after{animation:shineBtn .7s}
 @keyframes shineBtn{to{transform:translateX(100%)}}
 .primary{background:linear-gradient(135deg,#ffe49a,#e5a72f);color:#182337;box-shadow:0 5px 18px #f5bd5045}
-.primary:hover{box-shadow:0 8px 25px #f5bd5060}
 .secondary{background:linear-gradient(135deg,#3b5578,#253c5c);color:#fff;border:1px solid #ffffff18}
-.secondary:hover{background:linear-gradient(135deg,#4a678f,#2d4769)}
 .danger{background:linear-gradient(135deg,#b83a48,#8a2733);color:#fff}
 .gold{background:linear-gradient(135deg,#ffd36b,#b8860b);color:#1a1a2e;box-shadow:0 5px 18px #b8860b45}
-.success{background:linear-gradient(135deg,#2ecc8f,#1a8f5e);color:#fff}
 .actions{display:flex;gap:9px;flex-wrap:wrap}
 .actions button{flex:1;min-width:140px}
-
-/* ---------- HERO ---------- */
-.hero{
- text-align:center;padding:38px 18px;
- background:radial-gradient(circle at 50% 30%,#3d5f8a,#172740 72%);
- overflow:hidden;position:relative;
-}
-.hero:after{
- content:"";position:absolute;inset:-50%;
- background:conic-gradient(from 0deg,transparent,#ffd36b22,transparent,#ffd36b22,transparent);
- animation:heroRot 12s linear infinite;pointer-events:none;
-}
-@keyframes heroRot{to{transform:rotate(360deg)}}
+.hero{text-align:center;padding:38px 18px;background:radial-gradient(circle at 50% 30%,#3d5f8a,#172740 72%);overflow:hidden;position:relative}
 .hero-icon{font-size:78px;animation:float 3s ease-in-out infinite;display:inline-block;position:relative;z-index:2}
 @keyframes float{50%{transform:translateY(-10px) rotate(6deg)}}
 .hero h1{color:var(--gold);font-size:30px;margin:12px 0;text-shadow:0 0 24px #ffd36b50;position:relative;z-index:2;letter-spacing:1px}
 .hero p{position:relative;z-index:2}
 .feature-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:2}
-.feature{
- background:#ffffff12;border:1px solid #ffffff20;padding:7px 13px;border-radius:30px;
- font-size:11px;transition:.25s;
-}
-.feature:hover{background:#ffffff20;transform:translateY(-2px)}
-
-/* ---------- GAME LAYOUT ---------- */
+.feature{background:#ffffff12;border:1px solid #ffffff20;padding:7px 13px;border-radius:30px;font-size:11px;transition:.25s}
 .layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:14px}
-.board-wrap{
- background:linear-gradient(145deg,#263f60,#111e32);
- border:1px solid #ffffff20;border-radius:23px;padding:12px;
- box-shadow:0 15px 40px #0005;
-}
-#board{
- width:100%;max-width:580px;aspect-ratio:1;margin:auto;
- display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);
- background:#e9eef2;border:5px solid #e8cf8b;border-radius:12px;overflow:hidden;
- box-shadow:0 0 0 4px #172a43,0 12px 30px #0007;
- transition:.4s;
-}
+.board-wrap{background:linear-gradient(145deg,#263f60,#111e32);border:1px solid #ffffff20;border-radius:23px;padding:12px;box-shadow:0 15px 40px #0005}
+#board{width:100%;max-width:580px;aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#e9eef2;border:5px solid #e8cf8b;border-radius:12px;overflow:hidden;box-shadow:0 0 0 4px #172a43,0 12px 30px #0007}
 .cell{position:relative;border:1px solid #d5dce2;background:#f7f9fa;min-width:0;min-height:0}
 .home{display:flex;align-items:center;justify-content:center;border:3px solid white}
-.home-inner{
- width:76%;height:76%;border-radius:13px;background:#ffffffd9;
- display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:12%;
- box-shadow:0 3px 12px #0003;
-}
+.home-inner{width:76%;height:76%;border-radius:13px;background:#ffffffd9;display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:12%;box-shadow:0 3px 12px #0003}
 .dot{border-radius:50%;background:#fff;box-shadow:inset 0 2px 6px #0004,0 2px 4px #0002}
 .red{background:var(--red)!important}
 .green{background:var(--green)!important}
 .yellow{background:var(--yellow)!important}
 .blue{background:var(--blue)!important}
 .lane{opacity:.92}
-.center{
- background:conic-gradient(var(--red) 0 25%,var(--green) 0 50%,var(--yellow) 0 75%,var(--blue) 0);
- border:2px solid white;
-}
-.piece{
- position:absolute;z-index:4;width:82%;height:82%;left:9%;top:9%;
- border-radius:50%;border:2px solid white;
- box-shadow:inset 0 3px 5px #ffffff90,inset 0 -5px 8px #0004,0 4px 8px #0007;
- cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;
- will-change:transform;transition:transform .18s;
-}
+.center{background:conic-gradient(var(--red) 0 25%,var(--green) 0 50%,var(--yellow) 0 75%,var(--blue) 0);border:2px solid white}
+.piece{position:absolute;z-index:4;width:82%;height:82%;left:9%;top:9%;border-radius:50%;border:2px solid white;box-shadow:inset 0 3px 5px #ffffff90,inset 0 -5px 8px #0004,0 4px 8px #0007;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;will-change:transform;transition:transform .18s}
 .piece:after{content:"";width:30%;height:30%;border-radius:50%;background:#ffffff85}
 .piece.crown:before{content:"👑";position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px}
 .piece.star:before{content:"⭐";position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px}
@@ -165,121 +78,54 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
 .piece.movable{animation:piecePulse .85s infinite;outline:2px solid #fff;outline-offset:2px;z-index:9}
 @keyframes piecePulse{50%{filter:brightness(1.35);transform:scale(1.12)}}
 .piece:active{transform:scale(1.2)}
-.piece.moving{animation:pieceMove .35s ease}
-@keyframes pieceMove{50%{transform:scale(1.3) translateY(-8px)}}
-
-/* ---------- DICE ---------- */
 .dice-row{display:flex;align-items:center;gap:14px;margin:17px 0 8px}
-#dice{
- width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
- border-radius:18px;background:linear-gradient(145deg,#fff,#dbe6f2);color:#172740;font-size:40px;
- box-shadow:0 7px 20px #0005,inset 0 2px 5px #fff;transition:.2s;
-}
+#dice{width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:18px;background:linear-gradient(145deg,#fff,#dbe6f2);color:#172740;font-size:40px;box-shadow:0 7px 20px #0005,inset 0 2px 5px #fff;transition:.2s}
 #dice.golden{background:linear-gradient(145deg,#ffe9a8,#e5a72f);color:#3a2a00}
 #dice.fire{background:linear-gradient(145deg,#ffb0a0,#d62828);color:#fff}
 #dice.ice{background:linear-gradient(145deg,#c0ecff,#2b6cb0);color:#fff}
 #dice.rolling{animation:diceRoll .13s linear infinite}
 @keyframes diceRoll{0%{transform:rotate(-12deg) scale(.92)}50%{transform:rotate(12deg) scale(1.1)}100%{transform:rotate(-12deg) scale(.92)}}
 #roll{flex:1}
-
-/* ---------- PLAYERS ---------- */
-.player{
- display:flex;align-items:center;gap:10px;padding:11px;margin:8px 0;border-radius:13px;
- background:linear-gradient(110deg,#304967,#1c304a);border:1px solid #ffffff10;font-size:12px;
- transition:.3s;position:relative;overflow:hidden;
-}
-.player.active{
- background:linear-gradient(110deg,#70582c,#334765);outline:1px solid var(--gold);
- box-shadow:0 0 18px #f5c45c40;animation:activePlayer 1.8s infinite;
-}
+.player{display:flex;align-items:center;gap:10px;padding:11px;margin:8px 0;border-radius:13px;background:linear-gradient(110deg,#304967,#1c304a);border:1px solid #ffffff10;font-size:12px;transition:.3s;position:relative;overflow:hidden}
+.player.active{background:linear-gradient(110deg,#70582c,#334765);outline:1px solid var(--gold);box-shadow:0 0 18px #f5c45c40;animation:activePlayer 1.8s infinite}
 @keyframes activePlayer{50%{box-shadow:0 0 24px #f5c45c70}}
-.player.bot{opacity:.92}
 .player .bot-tag{font-size:9px;background:#1a493c;color:#9ce4bf;padding:2px 6px;border-radius:8px}
 .dot-color{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 6px currentColor}
 .player small{margin-right:auto;color:#c5d3e2}
-
-/* ---------- CHAT ---------- */
-#chatMessages{
- height:230px;overflow:auto;background:#0b1729;border:1px solid var(--line);
- border-radius:14px;padding:10px;font-size:12px;scroll-behavior:smooth;
-}
+#chatMessages{height:230px;overflow:auto;background:#0b1729;border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12px;scroll-behavior:smooth}
 .msg{background:#243b59;padding:8px 11px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere;animation:enter .25s}
 .msg b{color:var(--gold)}
 .msg.system{background:#183c36;color:#9ce4bf}
 .chat-send{display:flex;gap:7px;margin-top:9px}
 .chat-send input{margin:0;min-width:0}
 .chat-send button{background:var(--gold);color:#172337;border-radius:11px;padding:0 16px;font-weight:bold}
-
 #roomCode{font-size:17px;color:var(--gold);word-break:break-all;margin:12px 0}
 .badge{font-size:10px;color:#9ce4bf;background:#1a493c;padding:5px 9px;border-radius:20px}
-
-/* ---------- FOOTER ---------- */
 .footer{text-align:center;color:#71849d;font-size:11px;padding:22px;line-height:2.1}
 .footer a{color:var(--gold);text-decoration:none;font-weight:bold}
-.footer a:hover{text-decoration:underline}
-
-/* ---------- WIN BANNER ---------- */
-.win-banner{
- position:fixed;inset:0;display:none;align-items:center;justify-content:center;
- background:#000c;z-index:60;backdrop-filter:blur(10px);
-}
+.win-banner{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000c;z-index:60;backdrop-filter:blur(10px)}
 .win-banner.show{display:flex;animation:enter .4s}
-.win-box{
- background:linear-gradient(145deg,#2a456b,#14243b);border:2px solid var(--gold);
- border-radius:24px;padding:38px 28px;text-align:center;max-width:340px;
- animation:pop .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 60px #ffd36b40;
-}
+.win-box{background:linear-gradient(145deg,#2a456b,#14243b);border:2px solid var(--gold);border-radius:24px;padding:38px 28px;text-align:center;max-width:340px;animation:pop .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 60px #ffd36b40}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .win-box h2{font-size:25px;color:var(--gold);justify-content:center;margin-bottom:8px}
 .win-box .trophy{font-size:74px;animation:float 2s infinite;display:inline-block}
 .win-box .coins-earned{font-size:16px;color:var(--gold);margin:14px 0;font-weight:bold}
-
-/* ---------- SHOP ---------- */
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.shop-item{
- background:linear-gradient(145deg,#2a456b,#16283f);border:1px solid #ffffff18;
- border-radius:16px;padding:15px;text-align:center;transition:.28s;position:relative;
-}
+.shop-item{background:linear-gradient(145deg,#2a456b,#16283f);border:1px solid #ffffff18;border-radius:16px;padding:15px;text-align:center;transition:.28s;position:relative}
 .shop-item:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 28px #0007}
 .shop-item.owned{border-color:var(--green);opacity:.9}
-.shop-item.owned:after{
- content:"✓";position:absolute;top:8px;left:8px;width:20px;height:20px;border-radius:50%;
- background:var(--green);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;
-}
+.shop-item.owned:after{content:"✓";position:absolute;top:8px;left:8px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:bold}
 .shop-item .icon{font-size:38px;display:block;margin-bottom:8px}
 .shop-item .name{font-size:12px;font-weight:bold;margin-bottom:5px}
 .shop-item .desc{font-size:10px;color:#8fa3ba;margin-bottom:7px}
 .shop-item .price{font-size:12px;color:var(--gold);margin-bottom:10px;font-weight:bold}
 .shop-item button{width:100%;padding:9px;font-size:11px;border-radius:9px}
-.balance{
- display:flex;align-items:center;gap:8px;font-size:14px;background:#0b1729;
- padding:11px 15px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px;justify-content:center;
-}
+.balance{display:flex;align-items:center;gap:8px;font-size:14px;background:#0b1729;padding:11px 15px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px;justify-content:center}
 .balance b{color:var(--gold);font-size:19px}
 .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.tab{
- padding:9px 16px;border-radius:10px;background:#1c304a;border:1px solid #ffffff12;
- color:#a7b8ce;font-size:12px;font-weight:bold;transition:.2s;
-}
+.tab{padding:9px 16px;border-radius:10px;background:#1c304a;border:1px solid #ffffff12;color:#a7b8ce;font-size:12px;font-weight:bold;transition:.2s}
 .tab.active{background:linear-gradient(135deg,#ffe49a,#e5a72f);color:#182337;border-color:transparent}
-.tab:hover:not(.active){background:#243b59}
-
-/* ---------- RESPONSIVE ---------- */
-@media(max-width:750px){
- main{padding:9px}
- header{height:57px;padding:8px 12px}
- .logo{font-size:17px}
- .layout{grid-template-columns:1fr}
- .board-wrap{padding:8px}
- #board{border-width:3px}
- #chatMessages{height:170px}
- .card{padding:14px}
- .hero h1{font-size:24px}
- .hero-icon{font-size:62px}
- .piece{border-width:1.5px}
- #dice{width:62px;height:62px;font-size:34px}
- .actions button{min-width:auto}
-}
+@media(max-width:750px){main{padding:9px}header{height:57px;padding:8px 12px}.logo{font-size:17px}.layout{grid-template-columns:1fr}.board-wrap{padding:8px}#board{border-width:3px}#chatMessages{height:170px}.card{padding:14px}.hero h1{font-size:24px}.hero-icon{font-size:62px}.piece{border-width:1.5px}#dice{width:62px;height:62px;font-size:34px}.actions button{min-width:auto}}
 </style>
 </head>
 <body>
@@ -293,8 +139,6 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
 </header>
 
 <main>
-
-<!-- ================= HOME ================= -->
 <section id="home" class="screen active">
  <div class="card hero">
   <div class="hero-icon">🎲</div>
@@ -305,10 +149,9 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
    <span class="feature">🤖 ربات هوشمند</span>
    <span class="feature">💬 چت آنلاین</span>
    <span class="feature">🛒 فروشگاه</span>
-   <span class="feature">🏆 امتیاز و سکه</span>
+   <span class="feature">🏆 سکه و امتیاز</span>
   </div>
  </div>
-
  <div class="card">
   <h2>👤 پروفایل بازیکن</h2>
   <input id="playerName" maxlength="18" placeholder="نام بازیکن را وارد کن">
@@ -317,22 +160,19 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
    <button class="btn primary" onclick="startLocal()">🤖 بازی با ربات</button>
    <button class="btn secondary" onclick="showScreen('online')">🌐 بازی آنلاین</button>
   </div>
-  <p class="muted">در حالت محلی، شما در برابر ۳ ربات هوشمند بازی می‌کنید. با برد، سکه دریافت می‌کنی.</p>
+  <p class="muted">در حالت محلی، شما در برابر ۳ ربات هوشمند بازی می‌کنید. با برد، سکه می‌گیری.</p>
  </div>
-
  <div class="card">
   <h2>🛒 فروشگاه</h2>
   <p class="muted">با برنده‌شدن در بازی سکه جمع کن و آیتم‌های ویژه بخر.</p>
   <button class="btn gold" style="width:100%" onclick="openShop()">ورود به فروشگاه</button>
  </div>
-
  <div class="card">
   <h2>🏆 امکانات بازی</h2>
   <p class="muted">حرکت مهره‌ها، برخورد با مهره حریف، ورود به خانه پایانی، تاس انیمیشنی، چت آنلاین، ربات‌های هوشمند و فروشگاه.</p>
  </div>
 </section>
 
-<!-- ================= ONLINE ================= -->
 <section id="online" class="screen">
  <div class="card">
   <h2>🌐 ساخت اتاق آنلاین</h2>
@@ -350,10 +190,9 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
   <button class="btn primary" style="width:100%" onclick="joinOnline()">ورود به بازی</button>
  </div>
  <button class="btn secondary" onclick="showScreen('home')">بازگشت</button>
- <p class="muted">برای اتصال آنلاین به اینترنت و سرویس PeerJS نیاز است. پایداری اتصال به شبکه و سرویس ارتباطی بستگی دارد.</p>
+ <p class="muted">برای اتصال آنلاین به اینترنت و سرویس PeerJS نیاز است.</p>
 </section>
 
-<!-- ================= SHOP ================= -->
 <section id="shop" class="screen">
  <div class="card">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
@@ -370,19 +209,14 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
  </div>
 </section>
 
-<!-- ================= GAME ================= -->
 <section id="game" class="screen">
  <div class="card">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-   <div>
-    <b>🏆 میدان مسابقه</b>
-    <div class="muted" id="turnText">نوبت قرمز</div>
-   </div>
+   <div><b>🏆 میدان مسابقه</b><div class="muted" id="turnText">نوبت قرمز</div></div>
    <span class="badge" id="gameMode">محلی (ربات)</span>
    <button class="btn danger" onclick="leaveGame()">خروج</button>
   </div>
  </div>
-
  <div class="layout">
   <div class="board-wrap">
    <div id="board"></div>
@@ -392,7 +226,6 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
    </div>
    <p class="muted" id="gameHint">برای شروع تاس بینداز. برای خروج مهره از خانه باید ۶ بیاوری.</p>
   </div>
-
   <div>
    <div class="card">
     <h2>👑 بازیکنان</h2>
@@ -409,7 +242,6 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
   </div>
  </div>
 </section>
-
 </main>
 
 <div class="footer">
@@ -432,55 +264,21 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36b25;background:#
 "use strict";
 
 /* ================= CONSTANTS ================= */
-const PATH=[
-[6,1],[6,2],[6,3],[6,4],[6,5],
-[5,6],[4,6],[3,6],[2,6],[1,6],
-[0,6],[0,7],[0,8],
-[1,8],[2,8],[3,8],[4,8],[5,8],
-[6,9],[6,10],[6,11],[6,12],[6,13],
-[6,14],[7,14],[8,14],
-[8,13],[8,12],[8,11],[8,10],[8,9],
-[9,8],[10,8],[11,8],[12,8],[13,8],
-[14,8],[14,7],[14,6],
-[13,6],[12,6],[11,6],[10,6],[9,6],
-[8,5],[8,4],[8,3],[8,2],[8,1],
-[8,0],[7,0],[6,0]
-];
+const PATH=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const COLORS=["قرمز","سبز","زرد","آبی"];
 const CSS=["red","green","yellow","blue"];
 const PIECES=["redPiece","greenPiece","yellowPiece","bluePiece"];
 const START=[0,13,26,39];
 const HOMES=[{r:0,c:0},{r:0,c:9},{r:9,c:9},{r:9,c:0}];
-const OFFSETS=[
- [[2,2],[2,6],[6,2],[6,6]],
- [[2,11],[2,15],[6,11],[6,15]],
- [[11,11],[11,15],[15,11],[15,15]],
- [[11,2],[11,6],[15,2],[15,6]]
-];
-const LANES=[
- [[7,1],[7,2],[7,3],[7,4],[7,5]],
- [[1,7],[2,7],[3,7],[4,7],[5,7]],
- [[7,13],[7,12],[7,11],[7,10],[7,9]],
- [[13,7],[12,7],[11,7],[10,7],[9,7]]
-];
+const OFFSETS=[[[2,2],[2,6],[6,2],[6,6]],[[2,11],[2,15],[6,11],[6,15]],[[11,11],[11,15],[15,11],[15,15]],[[11,2],[11,6],[15,2],[15,6]]];
+const LANES=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
 
 /* ================= STATE ================= */
-let state=null;
-let players=[];
-let me=0;
-let mode="local";
-let isHost=false;
-let peer=null;
-let connections=[];
-let hostConnection=null;
-let roomId="";
-let gameStarted=false;
-let playerName="بازیکن";
-let rollTimer=null;
-let waiting=false;
-let botTimer=null;
+let state=null,players=[],me=0,mode="local",isHost=false;
+let peer=null,connections=[],hostConnection=null,roomId="";
+let gameStarted=false,playerName="بازیکن",rollTimer=null,waiting=false,botTimer=null;
 
-/* ================= SHOP DATA ================= */
+/* ================= SHOP ================= */
 const SHOP_ITEMS={
  dice:[
   {id:"dice_gold",icon:"🎲",name:"تاس طلایی",price:50,desc:"تاس درخشان",css:"golden"},
@@ -498,35 +296,20 @@ const SHOP_ITEMS={
   {id:"piece_glow",icon:"✨",name:"مهره درخشان",price:120,desc:"افکت نور",css:"glow"}
  ]
 };
-
 let profile={coins:0,owned:[],equipped:{dice:"",theme:"",piece:""}};
 
 function loadProfile(){
- try{
-  const raw=localStorage.getItem("mim_ludo_profile_v2");
-  if(raw){
-   const p=JSON.parse(raw);
-   profile={coins:Number(p.coins)||0,owned:Array.isArray(p.owned)?p.owned:[],equipped:p.equipped||{dice:"",theme:"",piece:""}};
-  }
+ try{const raw=localStorage.getItem("mim_ludo_profile_v2");
+  if(raw){const p=JSON.parse(raw);profile={coins:Number(p.coins)||0,owned:Array.isArray(p.owned)?p.owned:[],equipped:p.equipped||{dice:"",theme:"",piece:""}};}
  }catch(e){}
 }
-function saveProfile(){
- try{localStorage.setItem("mim_ludo_profile_v2",JSON.stringify(profile))}catch(e){}
-}
-function addCoins(n){
- profile.coins+=n;saveProfile();updateCoinUI();
-}
+function saveProfile(){try{localStorage.setItem("mim_ludo_profile_v2",JSON.stringify(profile))}catch(e){}}
+function addCoins(n){profile.coins+=n;saveProfile();updateCoinUI();}
 function updateCoinUI(){
  const b=$("coinBalance");if(b)b.textContent=profile.coins;
  const h=$("headerCoins");if(h)h.textContent="💰 "+profile.coins;
 }
-
-function openShop(){
- showScreen("shop");
- shopTab("dice",document.querySelector('.tab[data-tab="dice"]'));
- updateCoinUI();
-}
-
+function openShop(){showScreen("shop");shopTab("dice",document.querySelector('.tab[data-tab="dice"]'));updateCoinUI();}
 let currentShopTab="dice";
 function shopTab(tab,btn){
  currentShopTab=tab;
@@ -534,31 +317,57 @@ function shopTab(tab,btn){
  if(btn)btn.classList.add("active");
  renderShop();
 }
-
 function renderShop(){
  const el=$("shopItems");if(!el)return;
  el.innerHTML="";
- const items=SHOP_ITEMS[currentShopTab]||[];
- items.forEach(item=>{
+ (SHOP_ITEMS[currentShopTab]||[]).forEach(item=>{
   const owned=profile.owned.includes(item.id);
   const equipped=profile.equipped[currentShopTab]===item.id;
   const div=document.createElement("div");
   div.className="shop-item"+(owned?" owned":"");
-  div.innerHTML=`
-   <span class="icon">${item.icon}</span>
-   <div class="name">${item.name}</div>
-   <div class="desc">${item.desc}</div>
-   <div class="price">${owned?"خریداری شده":"💰 "+item.price}</div>
-  `;
+  div.innerHTML=`<span class="icon">${item.icon}</span><div class="name">${item.name}</div><div class="desc">${item.desc}</div><div class="price">${owned?"خریداری شده":"💰 "+item.price}</div>`;
   const btn=document.createElement("button");
-  if(!owned){
-   btn.className="btn primary";btn.textContent="خرید";
-   btn.onclick=()=>buyItem(item);
-  }else if(equipped){
-   btn.className="btn secondary";btn.textContent="مجهز شده";btn.disabled=true;
-  }else{
-   btn.className="btn gold";btn.textContent="مجهز کردن";
-   btn.onclick=()=>equipItem(item);
-  }
-  div.appendChild(btn);
-  el
+  if(!owned){btn.className="btn primary";btn.textContent="خرید";btn.onclick=()=>buyItem(item);}
+  else if(equipped){btn.className="btn secondary";btn.textContent="مجهز شده";btn.disabled=true;}
+  else{btn.className="btn gold";btn.textContent="مجهز کردن";btn.onclick=()=>equipItem(item);}
+  div.appendChild(btn);el.appendChild(div);
+ });
+}
+function buyItem(item){
+ if(profile.owned.includes(item.id))return;
+ if(profile.coins<item.price){alert("سکه کافی نداری! در بازی برنده شو تا سکه بگیری.");return;}
+ profile.coins-=item.price;profile.owned.push(item.id);saveProfile();updateCoinUI();renderShop();
+}
+function equipItem(item){
+ profile.equipped[currentShopTab]=item.id;saveProfile();renderShop();applyEquipped();
+}
+function applyEquipped(){
+ const dice=$("dice");
+ if(dice){
+  dice.classList.remove("golden","fire","ice");
+  const eq=profile.equipped.dice;
+  if(eq==="dice_gold")dice.classList.add("golden");
+  else if(eq==="dice_fire")dice.classList.add("fire");
+  else if(eq==="dice_ice")dice.classList.add("ice");
+ }
+ const body=document.body;body.style.filter="";
+ if(profile.equipped.theme==="theme_dark")body.style.filter="brightness(.88)";
+ if(profile.equipped.theme==="theme_neon")body.style.filter="saturate(1.5) hue-rotate(-15deg)";
+ if(profile.equipped.theme==="theme_royal")body.style.filter="sepia(.25) saturate(1.3)";
+}
+
+/* ================= HELPERS ================= */
+function $(id){return document.getElementById(id)}
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+}
+function nameValue(){return $("playerName").value.trim().slice(0,18)||"بازیکن";}
+function makeState(){return{pieces:Array.from({length:4},()=>[-1,-1,-1,-1]),turn:0,dice:0,rolled:false,scores:[0,0,0,0],winner:null};}
+function nextActive(color){
+ const list=players.map((p,i)=>p?i:-1).filter(i=>i>=0);
+ if(!list.length)return color;
+ const idx=list.indexOf(color);
+ return list[(idx+1)%list.length];
+}
+function is
